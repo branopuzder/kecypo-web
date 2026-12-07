@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ec4899" />
 
-    <title>KECY Camp PO | Anglický letný tábor Prešov 2026 🔥</title>
+    <title>KECY Camp PO | Anglický letný tábor Prešov 2027 🔥</title>
     <meta
       name="title"
-      content="KECY Camp PO | Anglický letný tábor Prešov 2026"
+      content="KECY Camp PO | Anglický letný tábor Prešov 2027"
     />
     <meta
       name="description"
-      content="Anglický letný camp pre stredoškolákov z Prešova a okolia. Skutočná angličtina s native speakers, nové kamošstvá a nezabudnuteľné zážitky. 5.-11. júla 2026."
+      content="Anglický letný camp pre stredoškolákov z Prešova a okolia. Skutočná angličtina s native speakers, nové kamošstvá a nezabudnuteľné zážitky. 11.-17. júla 2027."
     />
     <meta
       name="keywords"
-      content="letný tábor, anglický tábor, camp, stredoškolák, KECY, Prešov, 2026, native speakers, letný tábor angličtina, letný tábor východné slovensko"
+      content="letný tábor, anglický tábor, camp, stredoškolák, KECY, Prešov, 2027, native speakers, letný tábor angličtina, letný tábor východné slovensko"
     />
 
     <link rel="canonical" href="https://www.kecypo.sk/" />
@@ -25,11 +25,11 @@
     <meta property="og:url" content="https://www.kecypo.sk/" />
     <meta
       property="og:title"
-      content="KECY Camp PO | Anglický letný tábor 2026 🔥"
+      content="KECY Camp PO | Anglický letný tábor 2027 🔥"
     />
     <meta
       property="og:description"
-      content="Anglický letný camp pre stredoškolákov z Prešova. Skutočná angličtina s native speakers, nové kamošstvá a nezabudnuteľné zážitky. 5.-11. júla 2026."
+      content="Anglický letný camp pre stredoškolákov z Prešova. Skutočná angličtina s native speakers, nové kamošstvá a nezabudnuteľné zážitky. 11.-17. júla 2027."
     />
     <meta
       property="og:image"
@@ -41,7 +41,7 @@
     <meta property="twitter:url" content="https://www.kecypo.sk/" />
     <meta
       property="twitter:title"
-      content="KECY Camp PO | Anglický letný tábor 2026 🔥"
+      content="KECY Camp PO | Anglický letný tábor 2027 🔥"
     />
     <meta
       property="twitter:description"
@@ -56,17 +56,17 @@
       {
         "@context": "https://schema.org",
         "@type": "Event",
-        "name": "KECY Camp PO 2026",
-        "startDate": "2026-07-05",
-        "endDate": "2026-07-11",
+        "name": "KECY Camp PO 2027",
+        "startDate": "2027-07-11",
+        "endDate": "2027-07-17",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "eventStatus": "https://schema.org/EventScheduled",
         "location": {
           "@type": "Place",
-          "name": "Rekreačné stredisko Falko Danová",
+          "name": "Floriho chata",
           "address": {
             "@type": "PostalAddress",
-            "addressLocality": "Medzilaborce",
+            "addressLocality": "Mníchovský potok, Bardejov",
             "addressCountry": "SK"
           }
         },
@@ -75,10 +75,10 @@
         "offers": {
           "@type": "Offer",
           "url": "https://www.kecypo.sk/#registration",
-          "price": "249",
+          "price": "225",
           "priceCurrency": "EUR",
           "availability": "https://schema.org/InStock",
-          "validFrom": "2026-01-01"
+          "validFrom": "2026-12-01"
         },
         "organizer": {
           "@type": "Organization",
@@ -105,23 +105,26 @@
     class="bg-zinc-950 text-white antialiased"
     x-data="{ 
   menuOpen: false,
-  currentPrice: '209 €',
-  priceLabel: 'Early bird cena',
+  currentPrice: '225 €',
+  priceLabel: 'Špeciálna vianočná cena',
+  isChristmas: true,
   checkPrice() {
     const today = new Date();
-    // Nastavenie deadlinov (rok, mesiac 0-11, deň, hodina, minúta, sekunda)
-    const earlyBirdEnd = new Date('2026-04-23T23:59:59');
-    const standardEnd = new Date('2026-05-24T23:59:59');
+    const christmasEnd = new Date('2026-12-31T23:59:59');
+    const standardEnd = new Date('2027-03-31T23:59:59');
 
-    if (today <= earlyBirdEnd) {
-      this.currentPrice = '209 €';
-      this.priceLabel = 'Early bird cena';
+    if (today <= christmasEnd) {
+      this.currentPrice = '225 €';
+      this.priceLabel = 'Špeciálna vianočná cena';
+      this.isChristmas = true;
     } else if (today <= standardEnd) {
-      this.currentPrice = '229 €';
-      this.priceLabel = 'Standard cena';
+      this.currentPrice = '245 €';
+      this.priceLabel = 'Early bird cena';
+      this.isChristmas = false;
     } else {
-      this.currentPrice = '249 €';
+      this.currentPrice = '265 €';
       this.priceLabel = 'Late cena';
+      this.isChristmas = false;
     }
   }
 }"
@@ -243,7 +246,7 @@
       <div class="absolute inset-0 z-0">
         <img
           src="./src/static/img/camp/hero.jpg"
-          alt="KECY Camp Prešov 2026 Hero Obrázok"
+          alt="KECY Camp Prešov 2027 Hero Obrázok"
           class="w-full h-full object-cover"
         />
         <!-- Stronger dark overlay for better text readability -->
@@ -260,7 +263,7 @@
           <p
             class="text-sm sm:text-base font-bold tracking-[0.3em] uppercase mb-6 drop-shadow-[0_2px_10px_rgba(34,211,238,0.5)]"
           >
-            English Summer Camp 2026
+            English Summer Camp 2027
           </p>
 
           <h1
@@ -291,11 +294,16 @@
                 class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform inline-block"
               ></i>
             </a>
-            <a href="#video" class="btn-secondary text-lg group px-10 py-5">
+            <a
+              href="https://photos.app.goo.gl/PcQrGJLoHTnArkWz8"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary text-lg group px-10 py-5"
+            >
               <i
-                class="fas fa-play mr-2 group-hover:scale-110 transition-transform inline-block"
+                class="fas fa-images mr-2 group-hover:scale-110 transition-transform inline-block"
               ></i>
-              Pozri Aftermovie
+              Fotky z posledného tábora
             </a>
           </div>
 
@@ -315,28 +323,41 @@
               class="bg-zinc-900/80 backdrop-blur-md border border-zinc-700/50 rounded-2xl p-6 text-center hover:scale-105 hover:border-pink-500/50 transition-all duration-300"
             >
               <div class="text-4xl mb-3">📅</div>
-              <div class="font-bold text-xl text-white">5. - 11. júla</div>
-              <div class="text-zinc-400 mt-1">2026</div>
+              <div class="font-bold text-xl text-white">11. - 17. júla</div>
+              <div class="text-zinc-400 mt-1">2027</div>
             </div>
             <div
-              class="bg-zinc-900/80 backdrop-blur-md border border-zinc-700/50 rounded-2xl p-6 text-center hover:scale-105 hover:border-pink-500/50 transition-all duration-300"
+              :class="isChristmas
+                ? 'border-red-500/60 bg-gradient-to-br from-red-950/75 via-zinc-900/85 to-emerald-950/75 hover:border-emerald-400/70 shadow-[0_0_30px_rgba(239,68,68,0.22)]'
+                : 'bg-zinc-900/80 border-zinc-700/50 hover:border-pink-500/50'"
+              class="relative backdrop-blur-md border rounded-2xl p-6 text-center hover:scale-105 transition-all duration-300"
             >
-              <div class="text-4xl mb-3">💰</div>
-              <div class="font-bold text-xl text-white" x-text="currentPrice">
-                od 209 €
+              <div
+                x-show="isChristmas"
+                class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-0.5 rounded-full bg-gradient-to-r from-red-600 to-emerald-600 text-white text-xs font-bold tracking-wide shadow-lg border border-white/20"
+              >
+                🎄 Do 31. 12. 2026
               </div>
-              <div class="text-zinc-400 mt-1" x-text="priceLabel">
-                Early bird cena
+              <div class="text-4xl mb-3" x-text="isChristmas ? '🎁' : '💰'">
+                💰
+              </div>
+              <div class="font-bold text-xl text-white" x-text="currentPrice">
+                225 €
+              </div>
+              <div
+                class="mt-1"
+                :class="isChristmas ? 'text-emerald-300 font-semibold' : 'text-zinc-400'"
+                x-text="priceLabel"
+              >
+                Špeciálna vianočná cena
               </div>
             </div>
             <div
               class="bg-zinc-900/80 backdrop-blur-md border border-zinc-700/50 rounded-2xl p-6 text-center hover:scale-105 hover:border-pink-500/50 transition-all duration-300"
             >
               <div class="text-4xl mb-3">📍</div>
-              <div class="font-bold text-xl text-white">
-                Rekreačné stredisko Falko Danová
-              </div>
-              <div class="text-zinc-400 mt-1">Medzilaborce</div>
+              <div class="font-bold text-xl text-white">Floriho chata</div>
+              <div class="text-zinc-400 mt-1">Mníchovský potok</div>
             </div>
           </div>
         </div>
@@ -1080,42 +1101,55 @@
             <p
               class="text-2xl font-black bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent"
             >
-              5. - 11. 7.
+              11. - 17. 7.
             </p>
-            <p class="text-zinc-500 mt-2 text-lg">2026</p>
+            <p class="text-zinc-500 mt-2 text-lg">2027</p>
           </div>
 
           <!-- Price -->
           <div
-            class="bg-zinc-900/50 backdrop-blur-sm border border-zinc-800 rounded-xl p-6 hover:border-pink-500/30 hover:scale-105 transition-all duration-300"
+            :class="isChristmas
+              ? 'border-red-500/50 bg-gradient-to-br from-red-950/50 via-zinc-900/60 to-emerald-950/50 hover:border-emerald-400/60 shadow-[0_0_30px_rgba(239,68,68,0.18)]'
+              : 'bg-zinc-900/50 border-zinc-800 hover:border-pink-500/30'"
+            class="relative backdrop-blur-sm border rounded-xl p-6 hover:scale-105 transition-all duration-300"
           >
+            <div
+              x-show="isChristmas"
+              class="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-gradient-to-r from-red-600 to-emerald-600 text-white text-xs font-bold tracking-wide shadow-lg border border-white/20"
+            >
+              🎄 Vianočná akcia
+            </div>
             <div class="flex items-center gap-4 mb-6">
-              <div class="text-5xl">💰</div>
+              <div class="text-5xl" x-text="isChristmas ? '🎁' : '💰'">💰</div>
               <h3 class="text-2xl font-bold text-zinc-300">Cena</h3>
             </div>
             <p
-              class="text-2xl font-black bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent"
+              class="text-2xl font-black bg-clip-text text-transparent"
+              :class="isChristmas
+                ? 'bg-gradient-to-r from-red-400 via-amber-300 to-emerald-400'
+                : 'bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500'"
               x-text="currentPrice"
             >
-              209 €
+              225 €
             </p>
             <div class="mt-4 text-sm text-zinc-400 space-y-1.5">
               <p
-                :class="priceLabel === 'Early bird cena' ? 'text-white font-bold' : 'opacity-50'"
+                x-show="isChristmas"
+                class="text-emerald-300 font-bold"
               >
-                <span class="text-pink-500">•</span> Early bird: 209€ (do 23.
-                4.)
+                <span class="text-red-400">🎄</span> Vianočná: 225€ (do 31.
+                12. 2026)
               </p>
               <p
-                :class="priceLabel === 'Standard cena' ? 'text-white font-bold' : 'opacity-50'"
+                :class="priceLabel === 'Early bird cena' ? 'text-white font-bold' : 'opacity-50'"
               >
-                <span class="text-purple-500">•</span> Standard: 229€ (do 24.
-                5.)
+                <span class="text-pink-500">•</span> Early bird: 245€ (do 31.
+                3. 2027)
               </p>
               <p
                 :class="priceLabel === 'Late cena' ? 'text-white font-bold' : 'opacity-50'"
               >
-                <span class="text-cyan-500">•</span> Late: 249€ (do 25. 6.)
+                <span class="text-cyan-500">•</span> Late: 265€ (do 30. 6. 2027)
               </p>
             </div>
           </div>
@@ -1128,10 +1162,8 @@
               <div class="text-5xl">📍</div>
               <h3 class="text-2xl font-bold text-zinc-300">Kde</h3>
             </div>
-            <p class="text-xl font-black text-white">
-              Rekreačné stredisko Falko Danová
-            </p>
-            <p class="text-zinc-400 mt-2">Medzilaborce</p>
+            <p class="text-xl font-black text-white">Floriho chata</p>
+            <p class="text-zinc-400 mt-2">Mníchovský potok</p>
           </div>
 
           <!-- Registration -->
@@ -1149,7 +1181,7 @@
               Poď do toho!
             </a>
             <p class="text-zinc-500 mt-3 text-sm text-center">
-              Otvorená do 25. 6.
+              Otvorená do 30. 6.
             </p>
           </div>
         </div>
@@ -1225,7 +1257,7 @@
 
             <div class="space-y-4">
               <a
-                href="https://www.emsreg.eu/public_otm/events/17448/registrations/landing_page?group_id=14528"
+                href="https://www.emsreg.eu/public_otm/events/18094/registrations/landing_page?group_id=14925"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-primary text-xl inline-flex items-center group"
@@ -1242,7 +1274,7 @@
             <div class="relative rounded-2xl overflow-hidden hover-lift">
               <img
                 src="./src/static/img/camp/reservation.jpg"
-                alt="Registrácia na KECY Camp Prešov 2026"
+                alt="Registrácia na KECY Camp Prešov 2027"
                 class="w-full h-auto object-cover"
                 loading="lazy"
               />
@@ -1379,8 +1411,14 @@
             <p class="text-lg text-zinc-300 leading-relaxed mb-8">
               Tento rok ideme do srdca prírody, kde nás čaká peace, fresh air a
               super atmoška. Camp bude na
-              <strong>rekreačnom stredisku Falko</strong> na Danovej, ktoré sa
-              nachádza v krásnej prírode Východných Karpát.
+              <a
+                href="https://www.florihochata.sk/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-cyan-400 hover:text-cyan-300 underline font-semibold"
+                >Floriho chate</a
+              >
+              pri Mníchovskom potoku, neďaleko Bardejovských kúpeľov.
             </p>
 
             <p class="text-lg text-zinc-300 leading-relaxed mb-8">
@@ -1420,8 +1458,8 @@
               class="relative rounded-2xl overflow-hidden hover-lift aspect-video"
             >
               <iframe
-                title="Lokalita Campu Rekreačné stredisko Falko Danová"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5452.882769891818!2d21.945292378022113!3d49.31188297139716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473c1b7f92caa13d%3A0x8a32473c460bf85b!2zRGFub3bDoSAtIFJla3JlYcSNbsOpIHN0cmVkaXNrbw!5e1!3m2!1sen!2ssk!4v1775476275748!5m2!1sen!2ssk"
+                title="Lokalita Campu Floriho chata Mníchovský potok"
+                src="https://maps.google.com/maps?q=Flori+cottage,+49.3390426,21.2358741&z=16&output=embed"
                 class="w-full h-full"
                 allowfullscreen=""
                 loading="lazy"
