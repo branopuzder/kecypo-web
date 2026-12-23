@@ -1,9 +1,9 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="sk" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ec4899" />
+    <meta name="theme-color" content="#D9FC3A" />
 
     <title>KECY Camp PO | Anglický letný tábor Prešov 2027 🔥</title>
     <meta
@@ -12,7 +12,7 @@
     />
     <meta
       name="description"
-      content="Anglický letný camp pre stredoškolákov z Prešova a okolia. Skutočná angličtina s native speakers, nové kamošstvá a nezabudnuteľné zážitky. 11.-17. júla 2027."
+      content="Anglický letný camp pre stredoškolákov z Prešova a okolia. Skutočná angličtina s native speakers, nové kamošstvá a nezabudnuteľné zážitky. 11.–17. júla 2027."
     />
     <meta
       name="keywords"
@@ -29,14 +29,13 @@
     />
     <meta
       property="og:description"
-      content="Anglický letný camp pre stredoškolákov z Prešova. Skutočná angličtina s native speakers, nové kamošstvá a nezabudnuteľné zážitky. 11.-17. júla 2027."
+      content="Anglický letný camp pre stredoškolákov z Prešova. Skutočná angličtina s native speakers, nové kamošstvá a nezabudnuteľné zážitky. 11.–17. júla 2027."
     />
     <meta
       property="og:image"
-      content="https://www.kecypo.sk/src/static/img/camp/hero.jpg"
+      content="https://www.kecypo.sk/img/camp26/friends-chata.jpg"
     />
 
-    <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://www.kecypo.sk/" />
     <meta
@@ -49,7 +48,7 @@
     />
     <meta
       property="twitter:image"
-      content="https://www.kecypo.sk/src/static/img/camp/hero.jpg"
+      content="https://www.kecypo.sk/img/camp26/friends-chata.jpg"
     />
 
     <script type="application/ld+json">
@@ -70,7 +69,7 @@
             "addressCountry": "SK"
           }
         },
-        "image": ["https://www.kecypo.sk/src/static/img/camp/hero.jpg"],
+        "image": ["https://www.kecypo.sk/img/camp26/friends-chata.jpg"],
         "description": "Anglický letný camp pre stredoškolákov z Prešova a okolia so skutočnou angličtinou a native speakermi.",
         "offers": {
           "@type": "Offer",
@@ -102,1287 +101,828 @@
   </head>
 
   <body
-    class="bg-zinc-950 text-white antialiased"
-    x-data="{ 
-  menuOpen: false,
-  currentPrice: '225 €',
-  priceLabel: 'Špeciálna vianočná cena',
-  isChristmas: true,
-  checkPrice() {
-    const today = new Date();
-    const christmasEnd = new Date('2026-12-31T23:59:59');
-    const standardEnd = new Date('2027-03-31T23:59:59');
-
-    if (today <= christmasEnd) {
-      this.currentPrice = '225 €';
-      this.priceLabel = 'Špeciálna vianočná cena';
-      this.isChristmas = true;
-    } else if (today <= standardEnd) {
-      this.currentPrice = '245 €';
-      this.priceLabel = 'Early bird cena';
-      this.isChristmas = false;
-    } else {
-      this.currentPrice = '265 €';
-      this.priceLabel = 'Late cena';
-      this.isChristmas = false;
-    }
-  }
-}"
+    class="bg-kecy-paper text-kecy-ink antialiased"
+    x-data="{
+      menuOpen: false,
+      currentPrice: '225 €',
+      priceLabel: 'Špeciálna vianočná cena',
+      isChristmas: true,
+      showAllGalleries: false,
+      activeDayStep: 0,
+      activeQuote: 0,
+      quotes: [
+        {
+          emoji: '📵',
+          alias: 'Camper #1 — Offline bez Wi-Fi',
+          tag: 'English Track',
+          text: 'Najväčšia výzva bola byť týždeň bez Wi-Fi a vystúpiť zo svojej bubliny, ale prinieslo mi to kopu nových kamošstiev. Ľudia boli príjemní, nikto nikoho neodsudzoval a aktivity s angličtinou boli top.',
+          bg: '#FAF8F4',
+          textColor: '#050505',
+          likes: 18,
+          liked: false
+        },
+        {
+          emoji: '🏐',
+          alias: 'Camper #2 — Kráľ volejbalového piesku',
+          tag: 'Volleyball Track',
+          text: 'Volejbalové zápasy medzi skupinkami mali neskutočnú atmosféru. Skvelí ľudia v tíme, priateľská komunita a aj voľný deň s hrami stál za to. Určite sa chcem vrátiť!',
+          bg: '#D9FC3A',
+          textColor: '#050505',
+          likes: 24,
+          liked: false
+        },
+        {
+          emoji: '🇺🇸',
+          alias: 'Camper #3 — Rozrozprávaný introvert',
+          tag: 'Deep Talks',
+          text: 'Na začiatku som mal pred angličtinou rešpekt, ale americký tím bol super nápomocný. Najlepší zážitok boli skupinky, kde ma ľudia vypočuli bez súdenia a nebáli sme sa ísť do hĺbky.',
+          bg: '#FF3B9A',
+          textColor: '#050505',
+          likes: 31,
+          liked: false
+        },
+        {
+          emoji: '🌙',
+          alias: 'Camper #4 — Spánkový minimalist',
+          tag: 'KECY Veteran',
+          text: 'Najťažšie bolo fungovať s menej spánkom, lebo každý večer stál za to. Od športov cez večerný Labyrint až po skvelú partiu – KECY je jednoducho miesto, kam sa chceš vracať.',
+          bg: '#3B49FF',
+          textColor: '#FAF8F4',
+          likes: 27,
+          liked: false
+        }
+      ],
+      daySteps: [
+        {
+          label: '01 Ráno',
+          title: 'Raňajky & Ranný program',
+          badge: '08:00 – 09:30',
+          text: 'Začíname skoro ráno s výklusom pred svitaním... Nah, just kidding! 😄 Ráno štartujeme dobrými raňajkami a ranným programom, kde sa spoločne naladíme na deň, prejdeme si, čo nás čaká a aká je denná téma.',
+          img: '/img/camp26/friends-chata.jpg',
+          alt: 'Ranná atmosféra pred Floriho chatou',
+          bg: '#D9FC3A',
+          textColor: '#050505'
+        },
+        {
+          label: '02 Doobedie',
+          title: 'Tvoj Track + Team Challenge',
+          badge: '09:30 – 12:00',
+          text: 'Dopoludnie už patrí tracku, ktorý si si vybral – English classes alebo volejbal. Medzi tým ťa čakajú aj tímové challenge, kde zistíš, ako dobre viete spolupracovať.',
+          img: '/img/camp26/track-english-1.jpg',
+          alt: 'Doobedný English Track v skupinkách',
+          bg: '#FAF8F4',
+          textColor: '#050505'
+        },
+        {
+          label: '03 Poobedie',
+          title: 'Activity Time',
+          badge: '14:00 – 16:30',
+          text: 'Po obede nasleduje activity time – súťaž medzi tímami v hrách, ktoré vyžadujú nielen fyzičku, ale aj zapojiť hlavu a dobrú stratégiu.',
+          img: '/img/camp26/program-highfive.jpg',
+          alt: 'Poobedný activity time a hry',
+          bg: '#FF3B9A',
+          textColor: '#050505'
+        },
+        {
+          label: '04 Podvečer',
+          title: 'Tvorivé dielne & Chill',
+          badge: '16:30 – 18:30',
+          text: 'Podvečer máš voľný čas – môžeš si vybrať z rôznych tvorivých dielní, zahrať si americké športy alebo len chillovať pri board games s kamošmi.',
+          img: '/img/camp26/gallery-swings.jpg',
+          alt: 'Podvečerný chill v prírode',
+          bg: '#52E88B',
+          textColor: '#050505'
+        },
+        {
+          label: '05 Večer',
+          title: 'Večerná Show & Deep Talk',
+          badge: '19:30 – 21:30',
+          text: 'Večer prichádza program – väčšinou ide o ten najväčší highlight dňa! Je to rýchly zostrih dňa, show a často uletená tajná aktivita. Plus úprimný talk o živote a viere, ako to možno v kostole nepočuješ.',
+          img: '/img/camp26/deeptalk.jpg',
+          alt: 'Večerný program a deep talk pri ohni',
+          bg: '#3B49FF',
+          textColor: '#FAF8F4'
+        },
+        {
+          label: '06 Noc',
+          title: 'E-nighty',
+          badge: '21:30+',
+          text: 'Na konci dňa prichádzajú E-nighty – večery so špeciálnou témou. Môžeš sa ocitnúť v Mexiku, tajnom laboratóriu, na karnevale... anywhere! 🎡✨',
+          img: '/img/camp26/enight-neon.jpg',
+          alt: 'Tématická E-night party',
+          bg: '#050505',
+          textColor: '#FAF8F4'
+        }
+      ],
+      yearGalleries: [
+        { year: '2026', title: 'Outside the Box', img: '/img/camp/g-2026.jpg', url: 'https://photos.app.goo.gl/SMrPFyaCuMRQQLiY8' },
+        { year: '2025', title: 'Real Life', img: '/img/camp/g-2025.jpeg', url: 'https://photos.app.goo.gl/xjgqanuHYCbNuiCx8' },
+        { year: '2024', title: 'The Original', img: '/img/camp/g-2024.jpg', url: 'https://photos.app.goo.gl/wujTvAU5846UrHG16' },
+        { year: '2023', title: 'Part of the Plan', img: '/img/camp/g-2023.jpg', url: 'https://photos.app.goo.gl/pqVEhDU2aseyonU19' },
+        { year: '2023', title: 'Groups', img: '/img/camp/g-2023-g.jpg', url: 'https://photos.app.goo.gl/FeYBrU3srL8y71Xi9' },
+        { year: '2022', title: 'All Good', img: '/img/camp/g-2022.jpg', url: 'https://photos.app.goo.gl/7qEG9oyH35JSs14Q9' },
+        { year: '2022', title: 'Groups', img: '/img/camp/g-2022-g.jpg', url: 'https://photos.app.goo.gl/T5vdiEnd3mmzbLmi6' },
+        { year: '2021', title: 'Beyond', img: '/img/camp/g-2021.jpg', url: 'https://photos.app.goo.gl/tzKANWhjtifpP9ho8' },
+        { year: '2021', title: 'Groups', img: '/img/camp/g-2021-g.jpg', url: 'https://photos.app.goo.gl/kLAartgi1teac78s7' },
+        { year: '2019', title: 'Home', img: '/img/camp/g-4.jpg', url: 'https://photos.app.goo.gl/VsWqmdirfV2qJeED7' },
+        { year: '2018', title: 'Reign Forever', img: '/img/camp/g-3.jpg', url: 'https://photos.app.goo.gl/GisYG47iQRp4Ag3R7' },
+        { year: '2017', title: 'Seen', img: '/img/camp/g-2.jpg', url: 'https://photos.app.goo.gl/aDqcQfAtZ4UzUbU18' },
+        { year: '2016', title: 'Did you get my message?', img: '/img/camp/g-1.jpg', url: 'https://photos.app.goo.gl/7yiyoLsjCwyTS4CXA' }
+      ],
+      checkPrice() {
+        const today = new Date();
+        const christmasEnd = new Date('2026-12-31T23:59:59');
+        const standardEnd = new Date('2027-03-31T23:59:59');
+        if (today <= christmasEnd) {
+          this.currentPrice = '225 €';
+          this.priceLabel = 'Špeciálna vianočná cena';
+          this.isChristmas = true;
+        } else if (today <= standardEnd) {
+          this.currentPrice = '245 €';
+          this.priceLabel = 'Early bird cena';
+          this.isChristmas = false;
+        } else {
+          this.currentPrice = '265 €';
+          this.priceLabel = 'Late cena';
+          this.isChristmas = false;
+        }
+      },
+      nextDay() {
+        this.activeDayStep = (this.activeDayStep + 1) % this.daySteps.length;
+      },
+      prevDay() {
+        this.activeDayStep = (this.activeDayStep - 1 + this.daySteps.length) % this.daySteps.length;
+      },
+      nextQuote() {
+        this.activeQuote = (this.activeQuote + 1) % this.quotes.length;
+      },
+      prevQuote() {
+        this.activeQuote = (this.activeQuote - 1 + this.quotes.length) % this.quotes.length;
+      },
+      toggleQuoteLike(idx) {
+        const q = this.quotes[idx];
+        q.liked = !q.liked;
+        q.likes += q.liked ? 1 : -1;
+      }
+    }"
     x-init="checkPrice()"
+    @keydown.escape.window="menuOpen = false"
   >
-    <nav
-      x-data="{ scrolled: false }"
-      @scroll.window="scrolled = window.scrollY > 50"
-      :class="[
-    menuOpen ? 'backdrop-blur-lg' : '',
-    scrolled ? 'bg-zinc-900/75 border-b border-zinc-800 hover:border-pink-500/20 backdrop-blur-lg shadow-2xl' : 'bg-transparent border-transparent'
-  ]"
-      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-    >
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-50 bg-kecy-lime/95 text-kecy-ink backdrop-blur-md border-b-2 border-kecy-ink">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
-          <a
-            href="#"
-            class="text-2xl sm:text-3xl font-black bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent hover:scale-105 transition-transform"
-          >
-            KECY
+          <a href="#hero" class="flex items-center gap-2">
+            <span class="t-h3">KECY PO</span>
+            <span class="k-pill bg-kecy-pink text-kecy-ink">'27</span>
           </a>
 
-          <div class="hidden lg:flex items-center gap-8">
-            <a href="#about" class="nav-link">O campe</a>
-            <a href="#tracks" class="nav-link">Tracky</a>
-            <a href="#video" class="nav-link">Galéria</a>
-            <a href="#info" class="nav-link">Info</a>
-            <a href="#registration" class="btn-primary"
-              >Chcem sa registrovať! 🚀</a
+          <nav class="hidden lg:flex items-center gap-7 t-meta">
+            <a href="#about" class="hover:text-kecy-cobalt transition-colors">O campe</a>
+            <a href="#tracks" class="hover:text-kecy-cobalt transition-colors">Tracky</a>
+            <a href="#video" class="hover:text-kecy-cobalt transition-colors">Galéria</a>
+            <a href="#program" class="hover:text-kecy-cobalt transition-colors">Program</a>
+            <a href="#info" class="hover:text-kecy-cobalt transition-colors">Info</a>
+            <a
+              href="#registration"
+              class="k-btn px-5 py-2.5 bg-kecy-pink text-kecy-ink t-meta"
             >
-          </div>
+              Chcem sa registrovať! 🚀
+            </a>
+          </nav>
 
           <button
             @click="menuOpen = !menuOpen"
-            class="lg:hidden relative w-10 h-10 text-white focus:outline-none"
-            aria-label="Menu"
+            class="lg:hidden k-btn w-11 h-11 bg-kecy-paper text-kecy-ink flex items-center justify-center"
+            aria-label="Otvoriť menu"
+            :aria-expanded="menuOpen"
           >
-            <span class="sr-only">Open menu</span>
-            <div
-              class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-            >
-              <span
-                :class="menuOpen ? 'rotate-45 translate-y-1.5' : ''"
-                class="block w-6 h-0.5 bg-white transition-all duration-300 mb-1.5"
-              ></span>
-              <span
-                :class="menuOpen ? 'opacity-0' : ''"
-                class="block w-6 h-0.5 bg-white transition-all duration-300 mb-1.5"
-              ></span>
-              <span
-                :class="menuOpen ? '-rotate-45 -translate-y-1.5' : ''"
-                class="block w-6 h-0.5 bg-white transition-all duration-300"
-              ></span>
-            </div>
+            <i class="fas text-lg" :class="menuOpen ? 'fa-times' : 'fa-bars'"></i>
           </button>
         </div>
       </div>
 
+      <!-- Mobile Menu -->
       <div
         x-show="menuOpen"
         x-transition:enter="transition ease-out duration-200"
-        x-transition:enter-start="opacity-0 -translate-y-4"
+        x-transition:enter-start="opacity-0 -translate-y-2"
         x-transition:enter-end="opacity-100 translate-y-0"
         x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100 translate-y-0"
-        x-transition:leave-end="opacity-0 -translate-y-4"
-        class="lg:hidden bg-zinc-900/98 backdrop-blur-lg border-t border-zinc-800"
+        x-transition:leave-end="opacity-0 -translate-y-2"
         @click.away="menuOpen = false"
+        class="lg:hidden bg-kecy-paper text-kecy-ink border-t-2 border-kecy-ink px-4 py-5 space-y-3"
         style="display: none"
       >
-        <div class="px-4 py-6 space-y-4">
-          <a
-            href="#about"
-            @click="menuOpen = false"
-            class="block py-3 text-lg font-medium hover:text-pink-500 transition-colors"
-            >O campe</a
-          >
-          <a
-            href="#tracks"
-            @click="menuOpen = false"
-            class="block py-3 text-lg font-medium hover:text-pink-500 transition-colors"
-            >Tracky</a
-          >
-          <a
-            href="#video"
-            @click="menuOpen = false"
-            class="block py-3 text-lg font-medium hover:text-pink-500 transition-colors"
-            >Galéria</a
-          >
-          <a
-            href="#info"
-            @click="menuOpen = false"
-            class="block py-3 text-lg font-medium hover:text-pink-500 transition-colors"
-            >Info</a
-          >
-          <a
-            href="#program"
-            @click="menuOpen = false"
-            class="block py-3 text-lg font-medium hover:text-pink-500 transition-colors"
-            >Program</a
-          >
-          <a
-            href="#registration"
-            @click="menuOpen = false"
-            class="block mt-4 btn-primary text-center"
-            >Registruj sa 🚀</a
-          >
-        </div>
-      </div>
-    </nav>
-
-    <!-- Hero Section - Final Clean Version -->
-    <section
-      id="hero"
-      class="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      <!-- Background Image with Overlay -->
-      <div class="absolute inset-0 z-0">
-        <img
-          src="./src/static/img/camp/hero.jpg"
-          alt="KECY Camp Prešov 2027 Hero Obrázok"
-          class="w-full h-full object-cover"
-        />
-        <!-- Stronger dark overlay for better text readability -->
-        <div
-          class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/90"
-        ></div>
-      </div>
-
-      <!-- Content -->
-      <div
-        class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-32"
-      >
-        <div>
-          <p
-            class="text-sm sm:text-base font-bold tracking-[0.3em] uppercase mb-6 drop-shadow-[0_2px_10px_rgba(34,211,238,0.5)]"
-          >
-            English Summer Camp 2027
-          </p>
-
-          <h1
-            class="text-5xl sm:text-7xl lg:text-8xl font-black mb-24 leading-tight"
-          >
-            <span
-              class="block bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]"
-            >
-              KECY Camp
-            </span>
-            <span
-              class="block text-white text-4xl sm:text-6xl lg:text-7xl mt-4 drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]"
-            >
-              Prešov
-            </span>
-          </h1>
-
-          <!-- CTA Buttons -->
-          <div
-            class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8"
-          >
-            <a
-              href="#registration"
-              class="btn-primary text-lg group px-10 py-5 drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]"
-            >
-              Chcem na Camp!
-              <i
-                class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform inline-block"
-              ></i>
-            </a>
-            <a
-              href="https://photos.app.goo.gl/SMrPFyaCuMRQQLiY8"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-secondary text-lg group px-10 py-5"
-            >
-              <i
-                class="fas fa-images mr-2 group-hover:scale-110 transition-transform inline-block"
-              ></i>
-              Fotky z posledného tábora
-            </a>
-          </div>
-
-          <!-- Parafrázovaný subtitle medzi tlačidlami a boxami -->
-          <div class="max-w-4xl mx-auto mb-8">
-            <p
-              class="text-l sm:text-xl lg:text-2xl text-white font-light leading-relaxed"
-            >
-              Letný camp, kde sa baví, učí a žije naplno. Skvelí ľudia, real
-              talk a brutálna atmoska.
-            </p>
-          </div>
-
-          <!-- Quick Info Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            <div
-              class="bg-zinc-900/80 backdrop-blur-md border border-zinc-700/50 rounded-2xl p-6 text-center hover:scale-105 hover:border-pink-500/50 transition-all duration-300"
-            >
-              <div class="text-4xl mb-3">📅</div>
-              <div class="font-bold text-xl text-white">11. - 17. júla</div>
-              <div class="text-zinc-400 mt-1">2027</div>
-            </div>
-            <div
-              :class="isChristmas
-                ? 'border-red-500/60 bg-gradient-to-br from-red-950/75 via-zinc-900/85 to-emerald-950/75 hover:border-emerald-400/70 shadow-[0_0_30px_rgba(239,68,68,0.22)]'
-                : 'bg-zinc-900/80 border-zinc-700/50 hover:border-pink-500/50'"
-              class="relative backdrop-blur-md border rounded-2xl p-6 text-center hover:scale-105 transition-all duration-300"
-            >
-              <div
-                x-show="isChristmas"
-                class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-0.5 rounded-full bg-gradient-to-r from-red-600 to-emerald-600 text-white text-xs font-bold tracking-wide shadow-lg border border-white/20"
-              >
-                🎄 Do 31. 12. 2026
-              </div>
-              <div class="text-4xl mb-3" x-text="isChristmas ? '🎁' : '💰'">
-                💰
-              </div>
-              <div class="font-bold text-xl text-white" x-text="currentPrice">
-                225 €
-              </div>
-              <div
-                class="mt-1"
-                :class="isChristmas ? 'text-emerald-300 font-semibold' : 'text-zinc-400'"
-                x-text="priceLabel"
-              >
-                Špeciálna vianočná cena
-              </div>
-            </div>
-            <div
-              class="bg-zinc-900/80 backdrop-blur-md border border-zinc-700/50 rounded-2xl p-6 text-center hover:scale-105 hover:border-pink-500/50 transition-all duration-300"
-            >
-              <div class="text-4xl mb-3">📍</div>
-              <div class="font-bold text-xl text-white">Floriho chata</div>
-              <div class="text-zinc-400 mt-1">Mníchovský potok</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Scroll Indicator -->
-      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <i class="fas fa-chevron-down text-2xl text-white/50"></i>
-      </div>
-    </section>
-
-    <section id="about" class="py-24 lg:py-32 bg-zinc-950">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div>
-            <div
-              class="inline-block mb-4 px-4 py-2 bg-pink-500/10 border border-pink-500/20 rounded-full"
-            >
-              <span
-                class="text-pink-500 font-bold text-sm uppercase tracking-wider"
-                >🌊 Čo sú KECY?</span
-              >
-            </div>
-
-            <h2 class="section-heading mb-6">
-              Toto nie je len ďalší
-              <span class="text-gradient">letný camp</span>
-            </h2>
-
-            <div class="space-y-4 text-lg text-zinc-300 leading-relaxed">
-              <p>
-                KECY je camp pre stredoškolákov, kde sa stretnú ľudia z Prešova
-                a okolia s
-                <span class="text-cyan-400 font-semibold"
-                  >native speakers z Minneapolis</span
-                >. Počas týždňa ti ukážeme, že angličtina nie je nič scary a že
-                sa toho naozaj nemusíš báť.
-              </p>
-
-              <p>
-                Okrem angličtiny ťa čaká fitness, volejbal, nové kamošstvá a
-                momenty, ktoré ti zostanú v hlave navždy. Nie je to len camp –
-                je to začiatok niečoho väčšieho.
-              </p>
-            </div>
-
-            <div class="mt-8 flex flex-wrap gap-4">
-              <div class="stat-badge">
-                <span class="text-3xl font-black text-pink-500">23</span>
-                <span class="text-sm text-zinc-400">rokov tradície</span>
-              </div>
-              <div class="stat-badge">
-                <span class="text-3xl font-black text-purple-500">800+</span>
-                <span class="text-sm text-zinc-400">spokojných kemperov</span>
-              </div>
-              <div class="stat-badge">
-                <span class="text-3xl font-black text-cyan-500">2</span>
-                <span class="text-sm text-zinc-400">tracky na výber</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="relative">
-            <div class="relative rounded-2xl overflow-hidden hover-lift">
-              <img
-                src="./src/static/img/camp/group.jpeg"
-                alt="Skupina priateľov na letnom anglickom tábore KECY Camp Prešov"
-                class="w-full h-auto object-cover"
-                loading="lazy"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-zinc-950/60 to-transparent"
-              ></div>
-            </div>
-
-            <div
-              class="absolute -bottom-6 -left-6 glass-card p-6 max-w-xs hidden lg:block hover-lift"
-            >
-              <div class="flex items-center gap-4">
-                <div class="text-4xl">🇺🇸</div>
-                <div>
-                  <div class="font-bold text-lg">Native Speakers</div>
-                  <div class="text-sm text-zinc-400">
-                    Pravá americká angličtina
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="aboutmore"
-      class="py-24 lg:py-32 bg-gradient-to-b from-zinc-950 to-zinc-900"
-    >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="section-heading mb-6">V čom sme iní?</h2>
-          <p class="text-xl text-zinc-300 max-w-3xl mx-auto">
-            Už asi chápeš, že KECY Camp nie je len random letný tábor. Tu je
-            zopár vecí, ktoré z campu robia
-            <span class="text-gradient font-semibold">niečo výnimočné</span>.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-8">
-          <div class="feature-card group">
-            <div class="relative overflow-hidden rounded-xl mb-6">
-              <img
-                src="./src/static/img/camp/friends.jpg"
-                alt="Lokálna komunita stredoškolákov na KECY Campe"
-                class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-                loading="lazy"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-zinc-950 to-transparent"
-              ></div>
-              <div class="absolute bottom-4 left-4">
-                <span class="text-4xl">🤝</span>
-              </div>
-            </div>
-
-            <h3
-              class="text-2xl font-bold mb-4 group-hover:text-pink-500 transition-colors"
-            >
-              Lokálna komunita
-            </h3>
-
-            <p class="text-zinc-400 leading-relaxed">
-              Nerobíme camp pre celé Slovensko. Sme zameraní na Prešov a okolie.
-              To znamená, že tu spoznáš ľudí z tvojho mesta, s ktorými môžeš
-              ostať v kontakte aj po campe. Skutočné priateľstvá, nielen random
-              follows na Instagrame.
-            </p>
-          </div>
-
-          <div class="feature-card group">
-            <div class="relative overflow-hidden rounded-xl mb-6">
-              <img
-                src="./src/static/img/camp/usa.jpg"
-                alt="Native speakers na letnom anglickom tábore"
-                class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-                loading="lazy"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-zinc-950 to-transparent"
-              ></div>
-              <div class="absolute bottom-4 left-4">
-                <span class="text-4xl">🇺🇸</span>
-              </div>
-            </div>
-
-            <h3
-              class="text-2xl font-bold mb-4 group-hover:text-purple-500 transition-colors"
-            >
-              Native speakers
-            </h3>
-
-            <p class="text-zinc-400 leading-relaxed">
-              "Wait, you actually understand me?!" Yep, a dokonca ťa pochopí aj
-              Američan! Chceme ti ukázať, že angličtina nie je žiaden rocket
-              science. Príď si vyskúšať skutočnú konverzáciu s native speakermi
-              a zisti, že na to máš.
-            </p>
-          </div>
-
-          <div class="feature-card group">
-            <div class="relative overflow-hidden rounded-xl mb-6">
-              <img
-                src="./src/static/img/camp/more_than_camp.jpg"
-                alt="Spoločné chvíle po campe"
-                class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-                loading="lazy"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-zinc-950 to-transparent"
-              ></div>
-              <div class="absolute bottom-4 left-4">
-                <span class="text-4xl">🌟</span>
-              </div>
-            </div>
-
-            <h3
-              class="text-2xl font-bold mb-4 group-hover:text-cyan-500 transition-colors"
-            >
-              Viac než len tábor
-            </h3>
-
-            <p class="text-zinc-400 leading-relaxed">
-              Camp nie je len na týždeň. Je to začiatok niečoho väčšieho. Cez
-              leto sa stretávame na výletoch, túrach alebo len tak na zmrzline.
-              Vždy sa môžeš pridať. Preto robíme camp na začiatku leta – aby sme
-              mali čas na ďalšie spoločné akcie!
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="video"
-      class="py-24 lg:py-32 bg-zinc-900"
-      x-data="{ showAllGalleries: false }"
-    >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="section-heading mb-6">
-            Better to see than read...
-            <span class="text-gradient block">Best to experience!</span>
-          </h2>
-          <p class="text-xl text-zinc-300">
-            Pozri si, ako to na KECY campe vyzerá naživo...
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-8 mb-16">
-          <div class="relative rounded-2xl overflow-hidden hover-lift">
-            <div class="aspect-video">
-              <iframe
-                title="KECY Camp Aftermovie"
-                src="https://www.youtube.com/embed/9EGViR5E9B8"
-                class="w-full h-full"
-                frameborder="0"
-                allow="
-                  accelerometer;
-                  autoplay;
-                  clipboard-write;
-                  encrypted-media;
-                  gyroscope;
-                  picture-in-picture;
-                "
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
-            </div>
-          </div>
-
-          <div class="relative rounded-2xl overflow-hidden hover-lift">
-            <div class="aspect-video">
-              <iframe
-                title="KECY Camp Aftermovie 2"
-                src="https://www.youtube.com/embed/0RfZ3TwLJj0"
-                class="w-full h-full"
-                frameborder="0"
-                allow="
-                  accelerometer;
-                  autoplay;
-                  clipboard-write;
-                  encrypted-media;
-                  gyroscope;
-                  picture-in-picture;
-                "
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
-            </div>
-          </div>
-        </div>
-
-        <div class="text-center mb-10">
-          <h3 class="text-3xl font-bold mb-4">Memories that last forever 📸</h3>
-          <p class="text-zinc-400">Galérie z uplynulých rokov</p>
-        </div>
-
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
-          <a
-            href="https://photos.app.goo.gl/SMrPFyaCuMRQQLiY8"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="gallery-item group"
-          >
-            <img
-              src="./src/static/img/camp/g-2026.jpg"
-              alt="Galéria KECY Camp 2026"
-              class="w-full h-48 object-cover"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <div class="text-center">
-                <div class="text-sm font-bold uppercase tracking-wider mb-1">
-                  Outside the Box
-                </div>
-                <div class="text-2xl font-black">2026</div>
-              </div>
-            </div>
-          </a>
-          <a
-            href="https://photos.app.goo.gl/xjgqanuHYCbNuiCx8"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="gallery-item group"
-          >
-            <img
-              src="./src/static/img/camp/g-2025.jpeg"
-              alt="Galéria KECY Camp 2025"
-              class="w-full h-48 object-cover"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <div class="text-center">
-                <div class="text-sm font-bold uppercase tracking-wider mb-1">
-                  Real Life
-                </div>
-                <div class="text-2xl font-black">2025</div>
-              </div>
-            </div>
-          </a>
-          <a
-            href="https://photos.app.goo.gl/wujTvAU5846UrHG16"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="gallery-item group"
-          >
-            <img
-              src="./src/static/img/camp/g-2024.jpg"
-              alt="Galéria KECY Camp 2024"
-              class="w-full h-48 object-cover"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <div class="text-center">
-                <div class="text-sm font-bold uppercase tracking-wider mb-1">
-                  The Original
-                </div>
-                <div class="text-2xl font-black">2024</div>
-              </div>
-            </div>
-          </a>
-
-          <a
-            href="https://photos.app.goo.gl/pqVEhDU2aseyonU19"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="gallery-item group"
-          >
-            <img
-              src="./src/static/img/camp/g-2023.jpg"
-              alt="Galéria KECY Camp 2023"
-              class="w-full h-48 object-cover"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <div class="text-center">
-                <div class="text-sm font-bold uppercase tracking-wider mb-1">
-                  Part of the Plan
-                </div>
-                <div class="text-2xl font-black">2023</div>
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <div
-          x-show="showAllGalleries"
-          x-transition:enter="transition ease-out duration-500"
-          x-transition:enter-start="opacity-0 -translate-y-4"
-          x-transition:enter-end="opacity-100 translate-y-0"
-          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-8"
-          style="display: none"
+        <a href="#about" @click="menuOpen = false" class="block py-2 t-h3">O campe</a>
+        <a href="#tracks" @click="menuOpen = false" class="block py-2 t-h3">Tracky</a>
+        <a href="#video" @click="menuOpen = false" class="block py-2 t-h3">Galéria</a>
+        <a href="#program" @click="menuOpen = false" class="block py-2 t-h3">Program</a>
+        <a href="#info" @click="menuOpen = false" class="block py-2 t-h3">Info</a>
+        <a
+          href="#registration"
+          @click="menuOpen = false"
+          class="k-btn block w-full text-center py-3 bg-kecy-pink text-kecy-ink t-meta"
         >
-          <a
-            href="https://photos.app.goo.gl/FeYBrU3srL8y71Xi9"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="gallery-item group"
-          >
-            <img
-              src="./src/static/img/camp/g-2023-g.jpg"
-              alt="Galéria KECY Camp 2023 Groups"
-              class="w-full h-48 object-cover"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <div class="text-center">
-                <div class="text-sm font-bold uppercase tracking-wider mb-1">
-                  Groups
-                </div>
-                <div class="text-2xl font-black">2023</div>
-              </div>
-            </div>
-          </a>
+          Registruj sa 🚀
+        </a>
+      </div>
+    </header>
 
-          <a
-            href="https://photos.app.goo.gl/7qEG9oyH35JSs14Q9"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="gallery-item group"
-          >
-            <img
-              src="./src/static/img/camp/g-2022.jpg"
-              alt="Galéria KECY Camp 2022"
-              class="w-full h-48 object-cover"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <div class="text-center">
-                <div class="text-sm font-bold uppercase tracking-wider mb-1">
-                  All Good
-                </div>
-                <div class="text-2xl font-black">2022</div>
-              </div>
+    <!-- 1. WOW HERO (Electric Lime + Hot Pink + Cobalt + Selection Frame + Mint Info Strip) -->
+    <section id="hero" class="bg-kecy-lime text-kecy-ink border-b-2 border-kecy-ink overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2.5">
+              <span class="k-pill bg-kecy-ink text-kecy-lime">SAVE THE DATE • 11.–17. 7. 2027</span>
+              <span class="k-pill bg-kecy-pink text-kecy-ink" x-show="isChristmas">🎄 Vianočná cena 225 € do 31. 12.</span>
+              <span class="k-pill bg-kecy-paper text-kecy-ink">Prešov • Floriho chata</span>
             </div>
-          </a>
 
-          <a
-            href="https://photos.app.goo.gl/T5vdiEnd3mmzbLmi6"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="gallery-item group"
-          >
-            <img
-              src="./src/static/img/camp/g-2022-g.jpg"
-              alt="Galéria KECY Camp 2022 Groups"
-              class="w-full h-48 object-cover"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <div class="text-center">
-                <div class="text-sm font-bold uppercase tracking-wider mb-1">
-                  Groups
-                </div>
-                <div class="text-2xl font-black">2022</div>
-              </div>
+            <h1 class="t-hero">
+              ENGLISH CAMP<br />
+              FOR <span class="inline-block bg-kecy-pink px-3 py-0.5 border-2 border-kecy-ink rounded-xl -rotate-1">YOUTH.</span>
+            </h1>
+
+            <p class="t-body max-w-xl">
+              Anglický letný camp pre stredoškolákov z Prešova a okolia. Skutočná angličtina s native speakers z Minneapolis, športové tracky a 50+ nových kamošov.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="#registration"
+                class="k-btn px-7 py-4 bg-kecy-pink text-kecy-ink t-meta inline-flex items-center gap-2"
+              >
+                Chcem sa registrovať! 🔥
+              </a>
+              <a
+                href="#about"
+                class="k-btn px-6 py-4 bg-kecy-paper text-kecy-ink t-meta inline-flex items-center gap-2"
+              >
+                Zistiť viac ↓
+              </a>
             </div>
-          </a>
+          </div>
 
-          <a
-            href="https://photos.app.goo.gl/tzKANWhjtifpP9ho8"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="gallery-item group"
+          <div
+            class="lg:col-span-5"
+            x-data="{ rx: 0, ry: 0 }"
+            @mousemove="const r = $el.getBoundingClientRect(); ry = (($event.clientX - r.left) / r.width - 0.5) * 8; rx = (($event.clientY - r.top) / r.height - 0.5) * -8;"
+            @mouseleave="rx = 0; ry = 0"
           >
-            <img
-              src="./src/static/img/camp/g-2021.jpg"
-              alt="Galéria KECY Camp 2021"
-              class="w-full h-48 object-cover"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <div class="text-center">
-                <div class="text-sm font-bold uppercase tracking-wider mb-1">
-                  Beyond
-                </div>
-                <div class="text-2xl font-black">2021</div>
-              </div>
-            </div>
-          </a>
-
-          <a
-            href="https://photos.app.goo.gl/kLAartgi1teac78s7"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="gallery-item group"
-          >
-            <img
-              src="./src/static/img/camp/g-2021-g.jpg"
-              alt="Galéria KECY Camp 2021 Groups"
-              class="w-full h-48 object-cover"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <div class="text-center">
-                <div class="text-sm font-bold uppercase tracking-wider mb-1">
-                  Groups
-                </div>
-                <div class="text-2xl font-black">2021</div>
-              </div>
-            </div>
-          </a>
-
-          <a
-            href="https://photos.app.goo.gl/VsWqmdirfV2qJeED7"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="gallery-item group"
-          >
-            <img
-              src="./src/static/img/camp/g-4.jpg"
-              alt="Galéria KECY Camp 2019"
-              class="w-full h-48 object-cover"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <div class="text-center">
-                <div class="text-sm font-bold uppercase tracking-wider mb-1">
-                  Home
-                </div>
-                <div class="text-2xl font-black">2019</div>
-              </div>
-            </div>
-          </a>
-
-          <a
-            href="https://photos.app.goo.gl/GisYG47iQRp4Ag3R7"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="gallery-item group"
-          >
-            <img
-              src="./src/static/img/camp/g-3.jpg"
-              alt="Galéria KECY Camp 2018"
-              class="w-full h-48 object-cover"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <div class="text-center">
-                <div class="text-sm font-bold uppercase tracking-wider mb-1">
-                  Reign Forever
-                </div>
-                <div class="text-2xl font-black">2018</div>
-              </div>
-            </div>
-          </a>
-
-          <a
-            href="https://photos.app.goo.gl/aDqcQfAtZ4UzUbU18"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="gallery-item group"
-          >
-            <img
-              src="./src/static/img/camp/g-2.jpg"
-              alt="Galéria KECY Camp 2017"
-              class="w-full h-48 object-cover"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <div class="text-center">
-                <div class="text-sm font-bold uppercase tracking-wider mb-1">
-                  Seen
-                </div>
-                <div class="text-2xl font-black">2017</div>
-              </div>
-            </div>
-          </a>
-
-          <a
-            href="https://photos.app.goo.gl/7yiyoLsjCwyTS4CXA"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="gallery-item group"
-          >
-            <img
-              src="./src/static/img/camp/g-1.jpg"
-              alt="Galéria KECY Camp 2016"
-              class="w-full h-48 object-cover"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <div class="text-center">
-                <div class="text-sm font-bold uppercase tracking-wider mb-1">
-                  Did you get my message?
-                </div>
-                <div class="text-2xl font-black">2016</div>
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <div class="text-center">
-          <button
-            @click="showAllGalleries = !showAllGalleries"
-            class="inline-flex items-center gap-3 px-8 py-4 bg-zinc-800 border border-zinc-700 text-white font-bold rounded-full hover:bg-zinc-700 hover:border-pink-500/50 hover:scale-105 transition-all duration-300"
-          >
-            <span
-              x-text="showAllGalleries ? 'Zobraziť menej' : 'Pozri všetky galérie'"
-            ></span>
-            <i
-              class="fas fa-chevron-down transition-transform duration-300"
-              :class="showAllGalleries ? 'rotate-180' : ''"
-            ></i>
-          </button>
-          <p class="text-zinc-400 mt-4 text-sm">
-            <span x-show="!showAllGalleries">Zobrazené 4 z 13 galérií</span>
-            <span x-show="showAllGalleries" style="display: none"
-              >Všetkých 13 galérií</span
+            <div
+              class="k-card bg-kecy-cobalt p-3 transition-transform duration-200"
+              :style="`transform: perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) rotate(1deg);`"
             >
-          </p>
+              <div class="k-select-frame bg-kecy-cobalt">
+                <span class="k-select-handle -top-1 -left-1"></span>
+                <span class="k-select-handle -top-1 left-1/2 -translate-x-1/2"></span>
+                <span class="k-select-handle -top-1 -right-1"></span>
+                <span class="k-select-handle top-1/2 -left-1 -translate-y-1/2"></span>
+                <span class="k-select-handle top-1/2 -right-1 -translate-y-1/2"></span>
+                <span class="k-select-handle -bottom-1 -left-1"></span>
+                <span class="k-select-handle -bottom-1 left-1/2 -translate-x-1/2"></span>
+                <span class="k-select-handle -bottom-1 -right-1"></span>
+                <div class="aspect-[4/3] overflow-hidden border border-kecy-ink">
+                  <img
+                    src="/img/camp26/friends-chata.jpg"
+                    alt="Kamaráti na KECY Camp Prešov"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <div class="pt-3 px-1 flex items-center justify-between t-meta text-kecy-lime">
+                <span>PREŠOV × MINNEAPOLIS</span>
+                <span x-text="currentPrice">225 €</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mint Quick-Facts Strip -->
+      <div class="bg-kecy-mint border-t-2 border-kecy-ink py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="k-card-sm bg-kecy-paper p-4 animate-sway">
+            <div class="t-meta text-zinc-500">Kedy</div>
+            <div class="t-h3 mt-1">11. – 17. 7. 2027</div>
+          </div>
+          <div class="k-card-sm bg-kecy-lime p-4 animate-sway-delay">
+            <div class="t-meta">Kde</div>
+            <div class="t-h3 mt-1">Floriho chata</div>
+          </div>
+          <div class="k-card-sm bg-kecy-cobalt text-kecy-paper p-4 animate-sway">
+            <div class="t-meta opacity-80">Komunita</div>
+            <div class="t-h3 mt-1">50+ nových kamošov</div>
+          </div>
+          <div class="k-card-sm bg-kecy-pink p-4 animate-sway-delay">
+            <div class="t-meta" x-text="priceLabel">Špeciálna vianočná cena</div>
+            <div class="t-h3 mt-1" x-text="currentPrice">225 €</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continuous Marquee Ticker -->
+      <div class="bg-kecy-ink text-kecy-lime border-t-2 border-kecy-ink py-3 overflow-hidden">
+        <div class="animate-marquee t-meta tracking-wider">
+          <span class="mx-4">★ KECY CAMP PO 2027</span>
+          <span class="mx-4 text-kecy-pink">• 11.–17. JÚLA 2027</span>
+          <span class="mx-4">• NATIVE SPEAKERS Z MINNEAPOLIS</span>
+          <span class="mx-4 text-kecy-mint">• ENGLISH &amp; VOLLEYBALL TRACK</span>
+          <span class="mx-4">• 50+ NOVÝCH KAMOŠOV</span>
+          <span class="mx-4">★ KECY CAMP PO 2027</span>
+          <span class="mx-4 text-kecy-pink">• 11.–17. JÚLA 2027</span>
+          <span class="mx-4">• NATIVE SPEAKERS Z MINNEAPOLIS</span>
+          <span class="mx-4 text-kecy-mint">• ENGLISH &amp; VOLLEYBALL TRACK</span>
+          <span class="mx-4">• 50+ NOVÝCH KAMOŠOV</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SCROLL-LIT MANIFESTO -->
+    <section id="manifesto" class="bg-kecy-ink text-kecy-paper py-16 sm:py-24 border-b-2 border-kecy-ink">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <span class="k-pill bg-kecy-lime text-kecy-ink">Prečo KECY?</span>
+        <p id="manifesto-text" class="t-hero leading-[1.06]">
+          <span class="m-word transition-colors duration-300 text-kecy-pink">VIAC</span>
+          <span class="m-word transition-colors duration-300 text-kecy-pink">NEŽ</span>
+          <span class="m-word transition-colors duration-300 text-kecy-pink">LEN</span>
+          <span class="m-word transition-colors duration-300 text-kecy-pink">TÁBOR.</span>
+          <span class="m-word transition-colors duration-300 text-zinc-600">SKUTOČNÁ</span>
+          <span class="m-word transition-colors duration-300 text-zinc-600">ANGLIČTINA</span>
+          <span class="m-word transition-colors duration-300 text-zinc-600">S</span>
+          <span class="m-word transition-colors duration-300 text-zinc-600">AMERIČANMI.</span>
+          <span class="m-word transition-colors duration-300 text-zinc-600">PRIATEĽSTVÁ</span>
+          <span class="m-word transition-colors duration-300 text-zinc-600">Z</span>
+          <span class="m-word transition-colors duration-300 text-zinc-600">PREŠOVA,</span>
+          <span class="m-word transition-colors duration-300 text-zinc-600">KTORÉ</span>
+          <span class="m-word transition-colors duration-300 text-zinc-600">VYDRŽIA</span>
+          <span class="m-word transition-colors duration-300 text-zinc-600">ROKY.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. ČO SÚ KECY? (#about & #aboutmore) -->
+    <section id="about" class="bg-kecy-paper py-16 sm:py-24 border-b-2 border-kecy-ink">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="k-pill bg-kecy-pink text-kecy-ink">🌊 Čo sú KECY?</span>
+            <h2 class="t-h2">Toto nie je len ďalší letný camp</h2>
+            <p class="t-body text-zinc-700">
+              KECY je camp pre stredoškolákov, kde sa stretnú ľudia z Prešova a okolia s <strong>native speakers z Minneapolis</strong>. Počas týždňa ti ukážeme, že angličtina nie je nič scary a že sa toho naozaj nemusíš báť.
+            </p>
+            <p class="t-body text-zinc-700">
+              Okrem angličtiny ťa čaká fitness, volejbal, nové kamošstvá a momenty, ktoré ti zostanú v hlave navždy. Nie je to len camp – je to začiatok niečoho väčšieho.
+            </p>
+
+            <div class="grid grid-cols-3 gap-3 pt-2">
+              <div class="k-card-sm k-reveal k-hover-tilt bg-kecy-lime p-4 text-center">
+                <div class="t-h2">23</div>
+                <div class="t-meta mt-1">rokov tradície</div>
+              </div>
+              <div class="k-card-sm k-reveal k-hover-tilt bg-kecy-pink p-4 text-center" style="--reveal-delay: 70ms;">
+                <div class="t-h2">800+</div>
+                <div class="t-meta mt-1">kemperov</div>
+              </div>
+              <div class="k-card-sm k-reveal k-hover-tilt bg-kecy-cobalt text-kecy-paper p-4 text-center" style="--reveal-delay: 140ms;">
+                <div class="t-h2">50+</div>
+                <div class="t-meta mt-1">nových kamošov</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="k-photo-mat k-reveal k-hover-tilt -rotate-1">
+              <div class="k-photo-inner aspect-[16/10]">
+                <img
+                  src="/img/camp26/group-full.jpg"
+                  alt="Skupina priateľov na letnom anglickom tábore KECY Camp Prešov"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div
-          class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 p-8 bg-zinc-950/50 rounded-2xl border border-zinc-800"
-        >
-          <div class="text-center">
-            <div class="text-4xl font-black text-pink-500 mb-2">23</div>
-            <div class="text-sm text-zinc-400">Rokov campu</div>
+        <!-- V čom sme iní? (#aboutmore) -->
+        <div id="aboutmore" class="space-y-10">
+          <div class="text-center max-w-3xl mx-auto space-y-4">
+            <span class="k-pill bg-kecy-mint text-kecy-ink">V čom sme iní?</span>
+            <h2 class="t-h2">Nie sme len random letný tábor</h2>
+            <p class="t-body text-zinc-700">
+              Už asi chápeš, že KECY Camp je niečo výnimočné. Tu sú tri veci, ktoré z neho robia najlepší týždeň leta:
+            </p>
           </div>
-          <div class="text-center">
-            <div class="text-4xl font-black text-purple-500 mb-2">12+</div>
-            <div class="text-sm text-zinc-400">Fotogalérií</div>
-          </div>
-          <div class="text-center">
-            <div class="text-4xl font-black text-cyan-500 mb-2">1000+</div>
-            <div class="text-sm text-zinc-400">Spomienok</div>
-          </div>
-          <div class="text-center">
-            <div class="text-4xl font-black text-pink-500 mb-2">∞</div>
-            <div class="text-sm text-zinc-400">Priateľstiev</div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <article class="k-card k-reveal k-hover-tilt bg-kecy-lime p-6 space-y-4" style="--reveal-delay: 0ms;">
+              <div class="k-photo-inner aspect-[16/10]">
+                <img src="/img/camp26/friends-chata.jpg" alt="Lokálna komunita stredoškolákov na KECY Campe" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <h3 class="t-h3">🤝 Lokálna komunita</h3>
+              <p class="t-body">
+                Nerobíme camp pre celé Slovensko. Sme zameraní na Prešov a okolie. Spoznáš tu ľudí z tvojho mesta, s ktorými môžeš ostať v kontakte aj po campe. Skutočné priateľstvá, nielen random follows na Instagrame.
+              </p>
+            </article>
+
+            <article class="k-card k-reveal k-hover-tilt bg-kecy-pink p-6 space-y-4" style="--reveal-delay: 80ms;">
+              <div class="k-photo-inner aspect-[16/10]">
+                <img src="/img/camp26/usa-guitars.jpg" alt="Native speakers na letnom anglickom tábore" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <h3 class="t-h3">🇺🇸 Native speakers</h3>
+              <p class="t-body">
+                "Wait, you actually understand me?!" Yep, a dokonca ťa pochopí aj Američan! Angličtina nie je žiaden rocket science. Príď si vyskúšať skutočnú konverzáciu s native speakermi a zisti, že na to máš.
+              </p>
+            </article>
+
+            <article class="k-card k-reveal k-hover-tilt bg-kecy-mint p-6 space-y-4" style="--reveal-delay: 160ms;">
+              <div class="k-photo-inner aspect-[16/10]">
+                <img src="/img/camp26/smores.jpg" alt="Spoločné chvíle po campe" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <h3 class="t-h3">🌟 Viac než len tábor</h3>
+              <p class="t-body">
+                Camp nie je len na týždeň. Cez leto sa stretávame na výletoch, túrach alebo len tak na zmrzline. Preto robíme camp na začiatku leta – aby sme mali čas na ďalšie spoločné akcie!
+              </p>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section
-      id="tracks"
-      class="py-24 lg:py-32 bg-gradient-to-br from-pink-600/10 via-purple-600/10 to-cyan-600/10 relative overflow-hidden"
-    >
-      <div class="absolute inset-0 opacity-30">
-        <div
-          class="absolute top-0 left-0 w-96 h-96 bg-pink-500 rounded-full blur-3xl animate-blob"
-        ></div>
-        <div
-          class="absolute top-0 right-0 w-96 h-96 bg-purple-500 rounded-full blur-3xl animate-blob animation-delay-2000"
-        ></div>
-        <div
-          class="absolute bottom-0 left-1/2 w-96 h-96 bg-cyan-500 rounded-full blur-3xl animate-blob animation-delay-4000"
-        ></div>
-      </div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="text-center mb-16">
-          <h2 class="section-heading mb-6">
-            Vyber si track, ktorý <span class="text-gradient">ťa baví</span>
-          </h2>
-          <p class="text-xl text-zinc-300 max-w-4xl mx-auto mb-6">
-            Tento camp si do veľkej miery skladáš ty sám. Môžeš si vybrať, ako
-            stráviš svoje doobedie – či to bude angličtina s native speakers,
-            fitness tréning alebo volejbal.
-          </p>
-          <p class="text-zinc-400 max-w-3xl mx-auto">
-            Nerieš, či si profík alebo začiatočník.
-            <span class="text-pink-500 font-semibold"
-              >Vyber si to, do čoho máš najväčšiu chuť.</span
-            >
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          <div class="track-card group">
-            <div class="relative overflow-hidden rounded-xl mb-6">
-              <img
-                src="./src/static/img/camp/track_english.jpg"
-                alt="English Track konverzácie"
-                class="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110"
-                loading="lazy"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent"
-              ></div>
-              <div class="absolute top-4 right-4">
-                <span class="text-6xl animate-bounce animation-delay-1000"
-                  >🍍</span
-                >
-              </div>
-            </div>
-
-            <div class="space-y-4">
-              <h3
-                class="text-3xl font-black group-hover:text-purple-500 transition-colors"
-              >
-                English Track
-              </h3>
-
-              <p class="text-zinc-300 leading-relaxed">
-                Chceš viac rozprávať po anglicky a zlepšiť sa? Tento track je o
-                konverzácii, aktivitách a hrách, ktoré posunú tvoju English na
-                vyšší level. Či si pro alebo začínajúci, nájdeš si tu svoje
-                miesto. Let's talk!
-              </p>
-
-              <div class="flex flex-wrap gap-2 pt-4">
-                <span class="pill">🗣️ Conversations</span>
-                <span class="pill">🇺🇸 Natives</span>
-                <span class="pill">🎭 Activities</span>
-                <span class="pill">🎮 Games</span>
-              </div>
-            </div>
+    <!-- 4. VIDEÁ & 13 GALÉRIÍ (#video) -->
+    <section id="video" class="bg-kecy-ink text-kecy-paper py-16 sm:py-24 border-b-2 border-kecy-ink">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <div class="space-y-8">
+          <div class="max-w-3xl space-y-4">
+            <span class="k-pill bg-kecy-pink text-kecy-ink">🎬 Aftermovies</span>
+            <h2 class="t-h2">Better to see than read. Best to experience!</h2>
+            <p class="t-body text-zinc-300">Pozri si, ako to na KECY campe vyzerá naživo.</p>
           </div>
 
-          <div class="track-card group">
-            <div class="relative overflow-hidden rounded-xl mb-6">
-              <img
-                src="./src/static/img/camp/track_volleyball.jpg"
-                alt="Volleyball Track KECY Camp"
-                class="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110"
-                loading="lazy"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent"
-              ></div>
-              <div class="absolute top-4 right-4">
-                <span class="text-6xl animate-bounce animation-delay-2000"
-                  >🏐</span
-                >
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="k-photo-mat k-reveal k-hover-tilt">
+              <div class="k-photo-inner aspect-video bg-kecy-ink">
+                <iframe
+                  title="KECY Camp Aftermovie"
+                  src="https://www.youtube.com/embed/9EGViR5E9B8"
+                  class="w-full h-full"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
               </div>
             </div>
-
-            <div class="space-y-4">
-              <h3
-                class="text-3xl font-black group-hover:text-cyan-500 transition-colors"
-              >
-                Volleyball Track
-              </h3>
-
-              <p class="text-zinc-300 leading-relaxed">
-                Máš v sebe športového ducha a baví ťa hrať v tíme? Volejbal je
-                presne to, čo hľadáš! Budeme trénovať, hrať a hlavne sa zabávať.
-                Nie sme profi tím, ale atmosféra bude top a určite sa posunieš!
-                🔥
-              </p>
-
-              <div class="flex flex-wrap gap-2 pt-4">
-                <span class="pill">🏐 Volleyball</span>
-                <span class="pill">🤝 Teamwork</span>
-                <span class="pill">⚡ Energy</span>
-                <span class="pill">🎯 Skills</span>
+            <div class="k-photo-mat k-photo-mat--pink k-reveal k-hover-tilt" style="--reveal-delay: 90ms;">
+              <div class="k-photo-inner aspect-video bg-kecy-ink">
+                <iframe
+                  title="KECY Camp Aftermovie 2"
+                  src="https://www.youtube.com/embed/0RfZ3TwLJj0"
+                  class="w-full h-full"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="info" class="py-24 lg:py-32 bg-zinc-950">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="section-heading mb-6">Základné info</h2>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Date -->
-          <div
-            class="bg-zinc-900/50 backdrop-blur-sm border border-zinc-800 rounded-xl p-6 hover:border-pink-500/30 hover:scale-105 transition-all duration-300"
-          >
-            <div class="flex items-center gap-4 mb-6">
-              <div class="text-5xl">📅</div>
-              <h3 class="text-2xl font-bold text-zinc-300">Kedy</h3>
+        <!-- 13 Year-by-Year Galleries -->
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="space-y-2">
+              <span class="k-pill bg-kecy-lime text-kecy-ink">📸 Archív Google Photos</span>
+              <h3 class="t-h3">Memories that last forever</h3>
             </div>
-            <p
-              class="text-2xl font-black bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent"
-            >
-              11. - 17. 7.
-            </p>
-            <p class="text-zinc-500 mt-2 text-lg">2027</p>
+            <span class="t-meta text-zinc-400" x-text="showAllGalleries ? 'Všetkých 13 galérií' : 'Zobrazené 4 z 13 galérií'"></span>
           </div>
 
-          <!-- Price -->
-          <div
-            :class="isChristmas
-              ? 'border-red-500/50 bg-gradient-to-br from-red-950/50 via-zinc-900/60 to-emerald-950/50 hover:border-emerald-400/60 shadow-[0_0_30px_rgba(239,68,68,0.18)]'
-              : 'bg-zinc-900/50 border-zinc-800 hover:border-pink-500/30'"
-            class="relative backdrop-blur-sm border rounded-xl p-6 hover:scale-105 transition-all duration-300"
-          >
-            <div
-              x-show="isChristmas"
-              class="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-gradient-to-r from-red-600 to-emerald-600 text-white text-xs font-bold tracking-wide shadow-lg border border-white/20"
-            >
-              🎄 Vianočná akcia
-            </div>
-            <div class="flex items-center gap-4 mb-6">
-              <div class="text-5xl" x-text="isChristmas ? '🎁' : '💰'">💰</div>
-              <h3 class="text-2xl font-bold text-zinc-300">Cena</h3>
-            </div>
-            <p
-              class="text-2xl font-black bg-clip-text text-transparent"
-              :class="isChristmas
-                ? 'bg-gradient-to-r from-red-400 via-amber-300 to-emerald-400'
-                : 'bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500'"
-              x-text="currentPrice"
-            >
-              225 €
-            </p>
-            <div class="mt-4 text-sm text-zinc-400 space-y-1.5">
-              <p
-                x-show="isChristmas"
-                class="text-emerald-300 font-bold"
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+            <template x-for="(g, gIdx) in yearGalleries" :key="gIdx">
+              <a
+                x-show="showAllGalleries || gIdx < 4"
+                :href="g.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="k-card-sm bg-kecy-paper text-kecy-ink overflow-hidden group transition-transform duration-200 hover:-translate-y-1"
               >
-                <span class="text-red-400">🎄</span> Vianočná: 225€ (do 31.
-                12. 2026)
-              </p>
-              <p
-                :class="priceLabel === 'Early bird cena' ? 'text-white font-bold' : 'opacity-50'"
-              >
-                <span class="text-pink-500">•</span> Early bird: 245€ (do 31.
-                3. 2027)
-              </p>
-              <p
-                :class="priceLabel === 'Late cena' ? 'text-white font-bold' : 'opacity-50'"
-              >
-                <span class="text-cyan-500">•</span> Late: 265€ (do 30. 6. 2027)
-              </p>
-            </div>
-          </div>
-
-          <!-- Location -->
-          <div
-            class="bg-zinc-900/50 backdrop-blur-sm border border-zinc-800 rounded-xl p-6 hover:border-pink-500/30 hover:scale-105 transition-all duration-300"
-          >
-            <div class="flex items-center gap-4 mb-6">
-              <div class="text-5xl">📍</div>
-              <h3 class="text-2xl font-bold text-zinc-300">Kde</h3>
-            </div>
-            <p class="text-xl font-black text-white">Floriho chata</p>
-            <p class="text-zinc-400 mt-2">Mníchovský potok</p>
-          </div>
-
-          <!-- Registration -->
-          <div
-            class="bg-zinc-900/50 backdrop-blur-sm border border-zinc-800 rounded-xl p-6 hover:border-pink-500/30 hover:scale-105 transition-all duration-300"
-          >
-            <div class="flex items-center gap-4 mb-6">
-              <div class="text-5xl">📝</div>
-              <h3 class="text-2xl font-bold text-zinc-300">Registrácia</h3>
-            </div>
-            <a
-              href="#registration"
-              class="block text-center px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 text-white font-bold rounded-full hover:scale-105 transition-all duration-300"
-            >
-              Poď do toho!
-            </a>
-            <p class="text-zinc-500 mt-3 text-sm text-center">
-              Otvorená do 30. 6.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="registration"
-      class="py-24 lg:py-32 bg-gradient-to-b from-zinc-950 to-zinc-900"
-    >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div>
-            <div
-              class="inline-block mb-6 px-4 py-2 bg-pink-500/10 border border-pink-500/20 rounded-full"
-            >
-              <span
-                class="text-pink-500 font-bold text-sm uppercase tracking-wider"
-                >🚀 Poď s nami</span
-              >
-            </div>
-
-            <h2 class="section-heading mb-6">Registrácia</h2>
-
-            <div class="space-y-4 text-lg text-zinc-300 leading-relaxed mb-8">
-              <p>
-                V registrácii od teba potrebujeme pár základných info a kontakt
-                na rodiča. Zároveň si vyberieš
-                <a
-                  href="#tracks"
-                  class="text-pink-500 hover:text-pink-400 underline"
-                  >track</a
-                >, ktorý ťa najviac baví. Vybavené za pár minút!
-              </p>
-
-              <p>
-                Po odoslaní ti príde mail s detailmi k platbe, ktorú treba
-                <span class="font-semibold text-white">uhradiť do 3 dní</span>.
-                Ak to nestihneš, registrácia sa žiaľ ruší.
-              </p>
-
-              <p class="text-zinc-400 text-base">
-                Ak platba nenabehne včas, miesto posúvame ďalšiemu v poradí a
-                musel by si sa registrovať znova.
-              </p>
-            </div>
-
-            <div
-              class="bg-gradient-to-r from-pink-500/10 to-purple-500/10 border border-pink-500/20 rounded-xl p-6 mb-8"
-            >
-              <p class="text-zinc-300 leading-relaxed mb-4">
-                <strong class="text-pink-500">💡 Real talk:</strong> Ak by bola
-                pre teba cena prekážkou, určite sa nám ozvi. Vieme ponúknuť
-                štipendium a radi niečo vymyslíme. Nechceme, aby si kvôli
-                financiám ostal doma!
-              </p>
-              <div class="flex items-center gap-4 text-sm text-zinc-400">
-                <div class="flex items-center gap-2">
-                  <i class="fas fa-envelope"></i>
-                  <div>
-                    Ozvi sa
-
-                    <a
-                      href="mailto:vanesa.vercimakova@tckompas.sk"
-                      class="hover:text-pink-500 transition-colors"
-                    >
-                      vanesa.vercimakova@tckompas.sk
-                    </a>
+                <div class="aspect-[4/3] overflow-hidden border-b-2 border-kecy-ink">
+                  <img
+                    :src="g.img"
+                    :alt="`Galéria KECY Camp ${g.year} ${g.title}`"
+                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-3 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="t-meta text-zinc-500 truncate" x-text="g.title"></div>
+                    <div class="t-h3" x-text="g.year"></div>
                   </div>
+                  <span class="t-meta text-kecy-cobalt">↗</span>
                 </div>
+              </a>
+            </template>
+          </div>
+
+          <div class="text-center pt-2">
+            <button
+              type="button"
+              @click="showAllGalleries = !showAllGalleries"
+              class="k-btn px-7 py-3 bg-kecy-lime text-kecy-ink t-meta inline-flex items-center gap-2"
+            >
+              <span x-text="showAllGalleries ? 'Zobraziť menej ↑' : 'Pozri všetky galérie (13) ↓'"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TRACKS (#tracks) -->
+    <section id="tracks" class="bg-kecy-cobalt text-kecy-paper py-16 sm:py-24 border-b-2 border-kecy-ink">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="max-w-3xl space-y-4">
+          <span class="k-pill bg-kecy-lime text-kecy-ink">Doobedný program</span>
+          <h2 class="t-h2">Vyber si track, ktorý ťa baví</h2>
+          <p class="t-body text-white/90">
+            Tento camp si do veľkej miery skladáš ty sám. Nerieš, či si profík alebo začiatočník. Vyber si to, do čoho máš najväčšiu chuť.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <article class="k-card k-reveal k-hover-tilt bg-kecy-lime text-kecy-ink p-6 sm:p-8 flex flex-col justify-between space-y-6" style="--reveal-delay: 0ms;">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="k-pill bg-kecy-ink text-kecy-lime">Track 01</span>
+                <span class="t-h3">🍍</span>
+              </div>
+              <div class="k-photo-inner aspect-[16/10]">
+                <img src="/img/camp26/track-english-1.jpg" alt="English Track konverzácie" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <h3 class="t-h3">English Track</h3>
+              <p class="t-body">
+                Chceš viac rozprávať po anglicky a zlepšiť sa? Tento track je o konverzácii, aktivitách a hrách, ktoré posunú tvoju English na vyšší level. Či si pro alebo začínajúci, nájdeš si tu svoje miesto. Let's talk!
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="k-pill bg-kecy-paper text-kecy-ink">🗣️ Conversations</span>
+              <span class="k-pill bg-kecy-paper text-kecy-ink">🇺🇸 Natives</span>
+              <span class="k-pill bg-kecy-paper text-kecy-ink">🎭 Activities</span>
+              <span class="k-pill bg-kecy-paper text-kecy-ink">🎮 Games</span>
+            </div>
+          </article>
+
+          <article class="k-card k-reveal k-hover-tilt bg-kecy-paper text-kecy-ink p-6 sm:p-8 flex flex-col justify-between space-y-6" style="--reveal-delay: 90ms;">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="k-pill bg-kecy-pink text-kecy-ink">Track 02</span>
+                <span class="t-h3">🏐</span>
+              </div>
+              <div class="k-photo-inner aspect-[16/10]">
+                <img src="/img/camp26/track-volley-1.jpg" alt="Volleyball Track KECY Camp" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <h3 class="t-h3">Volleyball Track</h3>
+              <p class="t-body">
+                Máš v sebe športového ducha a baví ťa hrať v tíme? Volejbal je presne to, čo hľadáš! Budeme trénovať, hrať a hlavne sa zabávať. Nie sme profi tím, ale atmosféra bude top a určite sa posunieš! 🔥
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="k-pill bg-kecy-lime text-kecy-ink">🏐 Volleyball</span>
+              <span class="k-pill bg-kecy-lime text-kecy-ink">🤝 Teamwork</span>
+              <span class="k-pill bg-kecy-lime text-kecy-ink">⚡ Energy</span>
+              <span class="k-pill bg-kecy-lime text-kecy-ink">🎯 Skills</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROGRAM — MOBILE-FRIENDLY DAY SLIDER (#program) -->
+    <section id="program" class="bg-kecy-paper py-16 sm:py-24 border-b-2 border-kecy-ink">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-3 max-w-2xl">
+            <span class="k-pill bg-kecy-mint text-kecy-ink">Denný program</span>
+            <h2 class="t-h2">Ako vyzerá deň na campe?</h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              @click="prevDay()"
+              class="k-btn w-11 h-11 bg-kecy-paper text-kecy-ink t-meta flex items-center justify-center"
+              aria-label="Predošlá časť dňa"
+            >
+              ←
+            </button>
+            <span class="k-pill bg-kecy-ink text-kecy-lime" x-text="`${activeDayStep + 1} / ${daySteps.length}`"></span>
+            <button
+              type="button"
+              @click="nextDay()"
+              class="k-btn w-11 h-11 bg-kecy-lime text-kecy-ink t-meta flex items-center justify-center"
+              aria-label="Ďalšia časť dňa"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile-friendly horizontal scrollable step tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 whitespace-nowrap">
+          <template x-for="(step, idx) in daySteps" :key="idx">
+            <button
+              type="button"
+              @click="activeDayStep = idx"
+              class="k-btn px-4 py-2 t-meta shrink-0"
+              :class="activeDayStep === idx ? 'bg-kecy-pink text-kecy-ink' : 'bg-white text-kecy-ink'"
+              x-text="step.label"
+            ></button>
+          </template>
+        </div>
+
+        <!-- Active Day Card (Photo + Full Original Text) -->
+        <div
+          class="k-card p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center transition-colors duration-200 animate-pop"
+          :style="`background-color: ${daySteps[activeDayStep].bg}; color: ${daySteps[activeDayStep].textColor};`"
+          :key="activeDayStep"
+        >
+          <div class="lg:col-span-6">
+            <div class="k-select-frame bg-kecy-ink">
+              <span class="k-select-handle -top-1 -left-1"></span>
+              <span class="k-select-handle -top-1 left-1/2 -translate-x-1/2"></span>
+              <span class="k-select-handle -top-1 -right-1"></span>
+              <span class="k-select-handle top-1/2 -left-1 -translate-y-1/2"></span>
+              <span class="k-select-handle top-1/2 -right-1 -translate-y-1/2"></span>
+              <span class="k-select-handle -bottom-1 -left-1"></span>
+              <span class="k-select-handle -bottom-1 left-1/2 -translate-x-1/2"></span>
+              <span class="k-select-handle -bottom-1 -right-1"></span>
+              <div class="aspect-[16/10] overflow-hidden">
+                <img
+                  :src="daySteps[activeDayStep].img"
+                  :alt="daySteps[activeDayStep].alt"
+                  class="w-full h-full object-cover"
+                />
               </div>
             </div>
+          </div>
 
-            <div class="space-y-4">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="k-pill bg-kecy-paper text-kecy-ink" x-text="daySteps[activeDayStep].badge"></span>
+            <h3 class="t-h2" x-text="daySteps[activeDayStep].title"></h3>
+            <p class="t-body" x-text="daySteps[activeDayStep].text"></p>
+            <div class="pt-2 flex flex-wrap gap-2">
+              <button type="button" @click="prevDay()" class="k-btn px-4 py-2 bg-kecy-paper text-kecy-ink t-meta">← Späť</button>
+              <button type="button" @click="nextDay()" class="k-btn px-4 py-2 bg-kecy-lime text-kecy-ink t-meta">Ďalšia časť dňa →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ANONYMIZOVANÉ RECENZIE KEMPEROV — INTERACTIVE CARD DECK (Fresh Mint) -->
+    <section id="reviews" class="bg-kecy-mint py-16 sm:py-24 border-b-2 border-kecy-ink overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-3">
+            <span class="k-pill bg-kecy-paper text-kecy-ink">Feedback z campu</span>
+            <h2 class="t-h2">Čo hovoria naši camperi?</h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              @click="prevQuote()"
+              class="k-btn w-11 h-11 bg-kecy-paper text-kecy-ink t-meta flex items-center justify-center"
+              aria-label="Predošlá recenzia"
+            >
+              ←
+            </button>
+            <span class="k-pill bg-kecy-ink text-kecy-lime" x-text="`${activeQuote + 1} / ${quotes.length}`"></span>
+            <button
+              type="button"
+              @click="nextQuote()"
+              class="k-btn w-11 h-11 bg-kecy-lime text-kecy-ink t-meta flex items-center justify-center"
+              aria-label="Ďalšia recenzia"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        <div class="relative max-w-3xl mx-auto pt-2 pb-4">
+          <div
+            @click="nextQuote()"
+            class="k-card hidden sm:block absolute inset-x-4 top-4 bottom-0 rotate-2 cursor-pointer transition-transform duration-200 hover:rotate-3"
+            :style="`background-color: ${quotes[(activeQuote + 1) % quotes.length].bg};`"
+            aria-hidden="true"
+          ></div>
+
+          <div
+            class="k-card relative z-10 p-6 sm:p-10 transition-colors duration-200 animate-pop space-y-6"
+            :style="`background-color: ${quotes[activeQuote].bg}; color: ${quotes[activeQuote].textColor};`"
+            :key="activeQuote"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="k-pill bg-kecy-paper text-kecy-ink" x-text="`${quotes[activeQuote].emoji} ${quotes[activeQuote].tag}`"></span>
+              <span class="t-meta opacity-75">KECY PO 2026</span>
+            </div>
+
+            <p class="t-body" x-text="`„${quotes[activeQuote].text}“`"></p>
+
+            <div class="pt-3 border-t-2 border-current/15 flex flex-wrap items-center justify-between gap-4">
+              <span class="t-h3" x-text="quotes[activeQuote].alias"></span>
+              <button
+                type="button"
+                @click="nextQuote()"
+                class="k-btn px-4 py-2 bg-kecy-lime text-kecy-ink t-meta"
+              >
+                Ďalšia recenzia →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. INFO & REGISTRÁCIA (#info & #registration) -->
+    <section id="info" class="bg-kecy-lime py-16 sm:py-24 border-b-2 border-kecy-ink">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="registration" class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left: Registration instructions + Scholarship + CTA -->
+          <div class="lg:col-span-6 space-y-6">
+            <span class="k-pill bg-kecy-paper text-kecy-ink">🚀 Poď s nami</span>
+            <h2 class="t-h2">Registrácia</h2>
+
+            <div class="k-card k-reveal bg-kecy-paper p-6 sm:p-8 space-y-5">
+              <div class="space-y-3 t-body text-zinc-700">
+                <p>
+                  V registrácii od teba potrebujeme pár základných info a kontakt na rodiča. Zároveň si vyberieš <a href="#tracks" class="font-bold underline">track</a>, ktorý ťa najviac baví. Vybavené za pár minút!
+                </p>
+                <p>
+                  Po odoslaní ti príde mail s detailmi k platbe, ktorú treba <strong>uhradiť do 3 dní</strong>. Ak platba nenabehne včas, miesto posúvame ďalšiemu v poradí.
+                </p>
+              </div>
+
+              <div class="k-card-sm bg-kecy-mint p-4 text-kecy-ink t-body">
+                <strong>💡 Real talk:</strong> Ak by bola pre teba cena prekážkou, určite sa nám ozvi na <a href="mailto:vanesa.vercimakova@tckompas.sk" class="underline font-bold">vanesa.vercimakova@tckompas.sk</a>. Vieme ponúknuť štipendium – nechceme, aby si kvôli financiám ostal doma!
+              </div>
+
               <a
                 href="https://www.emsreg.eu/public_otm/events/18094/registrations/landing_page?group_id=14925"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-primary text-xl inline-flex items-center group"
+                class="k-btn w-full py-4 bg-kecy-pink text-kecy-ink t-meta flex items-center justify-center gap-2"
               >
-                Chcem sa registrovať! 🔥
-                <i
-                  class="fas fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform"
-                ></i>
+                Chcem sa registrovať! 🔥 →
               </a>
             </div>
           </div>
 
-          <div class="relative">
-            <div class="relative rounded-2xl overflow-hidden hover-lift">
-              <img
-                src="./src/static/img/camp/reservation.jpg"
-                alt="Registrácia na KECY Camp Prešov 2027"
-                class="w-full h-auto object-cover"
-                loading="lazy"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-zinc-950/60 to-transparent"
-              ></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          <!-- Right: Clean Pricing Timeline + Sharp Team Photo -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="k-card k-reveal bg-kecy-paper p-6 sm:p-8 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="k-pill bg-kecy-pink text-kecy-ink" x-show="isChristmas">🎄 Vianočná cena aktívna</span>
+                <span class="t-meta text-zinc-500">Ubytovanie • Plná penzia • Program • Tričko</span>
+              </div>
 
-    <section id="program" class="py-24 lg:py-32 bg-zinc-900">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div class="relative order-2 lg:order-1">
-            <div class="relative rounded-2xl overflow-hidden hover-lift">
-              <img
-                src="./src/static/img/camp/day.jpg"
-                alt="Ukážka dňa a programu na letnom campe"
-                class="w-full h-auto object-cover"
-                loading="lazy"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-zinc-950/60 to-transparent"
-              ></div>
-            </div>
-          </div>
-
-          <div x-data="{ expanded: false }" class="order-1 lg:order-2">
-            <h2 class="section-heading mb-6">Ako vyzerá deň na campe?</h2>
-
-            <div class="space-y-4 text-zinc-300 leading-relaxed">
-              <p>
-                Začíname skoro ráno s výklusom pred svitaním...
-                <span class="text-pink-500 font-semibold"
-                  >Nah, just kidding! 😄</span
+              <div class="grid grid-cols-3 gap-3">
+                <div
+                  class="k-card-sm p-4 transition-transform"
+                  :class="currentPrice === '225 €' ? 'bg-kecy-lime -rotate-1' : 'bg-white opacity-65'"
                 >
-              </p>
-
-              <p>
-                Ráno štartujeme dobrými raňajkami a ranným programom, kde sa
-                spoločne naladíme na deň, prejdeme si, čo nás čaká a aká je
-                denná téma.
-              </p>
-
-              <p>
-                Dopoludnie už patrí tracku, ktorý si si vybral – English classes
-                alebo volejbal. Medzi tým ťa čakajú aj tímové challenge, kde
-                zistíš, ako dobre viete spolupracovať.
-              </p>
-
-              <div x-show="!expanded" class="pt-4">
-                <button
-                  @click="expanded = true"
-                  class="text-pink-500 hover:text-pink-400 font-semibold flex items-center gap-2 transition-colors"
+                  <div class="t-meta">🎄 Do 31. 12.</div>
+                  <div class="t-h2 mt-1">225 €</div>
+                  <div class="t-meta mt-1" x-text="currentPrice === '225 €' ? '● Teraz' : 'Vianočná'"></div>
+                </div>
+                <div
+                  class="k-card-sm p-4 transition-transform"
+                  :class="currentPrice === '245 €' ? 'bg-kecy-lime -rotate-1' : 'bg-white opacity-75'"
                 >
-                  Zobraziť viac
-                  <i class="fas fa-chevron-down"></i>
-                </button>
-              </div>
-
-              <div
-                x-show="expanded"
-                x-transition:enter="transition ease-out duration-300"
-                x-transition:enter-start="opacity-0 -translate-y-4"
-                x-transition:enter-end="opacity-100 translate-y-0"
-                class="space-y-4"
-                style="display: none"
-              >
-                <p>
-                  Po obede nasleduje <strong>activity time</strong> – súťaž
-                  medzi tímami v hrách, ktoré vyžadujú nielen fyzičku, ale aj
-                  zapojiť hlavu a dobrú stratégiu.
-                </p>
-
-                <p>
-                  Podvečer máš voľný čas – môžeš si vybrať z rôznych tvorivých
-                  dielní, zahrať si americké športy alebo len chillovať pri
-                  board games s kamošmi.
-                </p>
-
-                <p>
-                  Večer prichádza program – väčšinou ide o ten najväčší
-                  highlight dňa! Je to taký rýchly zostrih dňa, show a často
-                  nejaká uletená tajná aktivita.
-                </p>
-
-                <p class="text-zinc-400 text-base">
-                  Plus je to čas na hlbší talk. Sme kresťania a chceme ti
-                  ukázať, ako nám Ježiš zmenil životy. Nie nudná kázeň, ale
-                  úprimný rozhovor o živote a viere, ako to možno v kostole
-                  nepočuješ.
-                </p>
-
-                <p>
-                  Na konci dňa prichádzajú <strong>E-nighty</strong> – večery so
-                  špeciálnou témou. Môžeš sa ocitnúť v Mexiku, tajnom
-                  laboratóriu, na karnevale... anywhere! 🎡✨
-                </p>
-
-                <button
-                  @click="expanded = false"
-                  class="text-pink-500 hover:text-pink-400 font-semibold flex items-center gap-2 transition-colors"
+                  <div class="t-meta">Do 31. 3.</div>
+                  <div class="t-h2 mt-1">245 €</div>
+                  <div class="t-meta mt-1" x-text="currentPrice === '245 €' ? '● Teraz' : 'Early bird'"></div>
+                </div>
+                <div
+                  class="k-card-sm p-4 transition-transform"
+                  :class="currentPrice === '265 €' ? 'bg-kecy-lime -rotate-1' : 'bg-white opacity-75'"
                 >
-                  Zobraziť menej
-                  <i class="fas fa-chevron-up"></i>
-                </button>
+                  <div class="t-meta">Od 1. 4.</div>
+                  <div class="t-h2 mt-1">265 €</div>
+                  <div class="t-meta mt-1" x-text="currentPrice === '265 €' ? '● Teraz' : 'Late cena'"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="k-photo-mat k-photo-mat--paper k-reveal k-hover-tilt rotate-1">
+              <div class="k-photo-inner aspect-[16/10]">
+                <img src="/img/camp26/program-huddle.jpg" alt="Tímový huddle na KECY Camp Prešov" class="w-full h-full object-cover" loading="lazy" />
               </div>
             </div>
           </div>
@@ -1390,502 +930,298 @@
       </div>
     </section>
 
-    <section
-      id="place"
-      class="py-24 lg:py-32 bg-gradient-to-b from-zinc-900 to-zinc-950"
-    >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div>
-            <div
-              class="inline-block mb-6 px-4 py-2 bg-cyan-500/10 border border-cyan-500/20 rounded-full"
-            >
-              <span
-                class="text-cyan-500 font-bold text-sm uppercase tracking-wider"
-                >📍 Lokalita</span
-              >
-            </div>
-
-            <h2 class="section-heading mb-6">Kde to bude?</h2>
-
-            <p class="text-lg text-zinc-300 leading-relaxed mb-8">
-              Tento rok ideme do srdca prírody, kde nás čaká peace, fresh air a
-              super atmoška. Camp bude na
-              <a
-                href="https://www.florihochata.sk/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-cyan-400 hover:text-cyan-300 underline font-semibold"
-                >Floriho chate</a
-              >
-              pri Mníchovskom potoku, neďaleko Bardejovských kúpeľov.
+    <!-- 9. LOKALITA (#place) & DEEP TALK (#deeptalk) -->
+    <section id="place" class="bg-kecy-paper py-16 sm:py-24 border-b-2 border-kecy-ink">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="k-pill bg-kecy-cobalt text-kecy-paper">📍 Lokalita</span>
+            <h2 class="t-h2">Kde to bude?</h2>
+            <p class="t-body text-zinc-700">
+              Tento rok ideme do srdca prírody, kde nás čaká peace, fresh air a super atmoška. Camp bude na <a href="https://www.florihochata.sk/" target="_blank" rel="noopener noreferrer" class="font-bold underline text-kecy-cobalt">Floriho chate</a> pri Mníchovskom potoku, neďaleko Bardejovských kúpeľov.
             </p>
-
-            <p class="text-lg text-zinc-300 leading-relaxed mb-8">
-              <span class="text-cyan-500 font-semibold"
-                >Perfect spot pre všetky naše activities</span
-              >
-              – od táborových games cez športovanie až po chill momenty v
-              prírode. Už teraz sa nevieme dočkať! 🌲⛰️
+            <p class="t-body text-zinc-700">
+              Perfect spot pre všetky naše activities – od táborových games cez športovanie až po chill momenty v prírode. 🌲⛰️
             </p>
-
-            <div class="grid grid-cols-2 gap-4">
-              <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4">
-                <div class="text-3xl mb-2">🏔️</div>
-                <div class="font-bold">Nature vibes</div>
-                <div class="text-sm text-zinc-400">V srdci lesa</div>
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="k-card-sm k-reveal k-hover-tilt bg-kecy-lime p-4">
+                <div class="t-h3">🏔️ Nature vibes</div>
+                <div class="t-meta mt-1">V srdci lesa</div>
               </div>
-              <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4">
-                <div class="text-3xl mb-2">🏠</div>
-                <div class="font-bold">Komfort</div>
-                <div class="text-sm text-zinc-400">Pohodlné ubytko</div>
+              <div class="k-card-sm k-reveal k-hover-tilt bg-white p-4" style="--reveal-delay: 60ms;">
+                <div class="t-h3">🏠 Komfort</div>
+                <div class="t-meta mt-1">Pohodlné ubytko</div>
               </div>
-              <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4">
-                <div class="text-3xl mb-2">⚽</div>
-                <div class="font-bold">Sports area</div>
-                <div class="text-sm text-zinc-400">Plno aktivít</div>
+              <div class="k-card-sm k-reveal k-hover-tilt bg-white p-4" style="--reveal-delay: 120ms;">
+                <div class="t-h3">⚽ Sports area</div>
+                <div class="t-meta mt-1">Plno aktivít</div>
               </div>
-              <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4">
-                <div class="text-3xl mb-2">🍽️</div>
-                <div class="font-bold">Food</div>
-                <div class="text-sm text-zinc-400">Full board</div>
+              <div class="k-card-sm k-reveal k-hover-tilt bg-kecy-pink p-4" style="--reveal-delay: 180ms;">
+                <div class="t-h3">🍽️ Food</div>
+                <div class="t-meta mt-1">Full board</div>
               </div>
             </div>
           </div>
 
-          <div class="relative">
-            <div
-              class="relative rounded-2xl overflow-hidden hover-lift aspect-video"
-            >
-              <iframe
-                title="Lokalita Campu Floriho chata Mníchovský potok"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5280.612375029225!2d21.23329917779534!3d49.339046066759536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473e7fdbacb1d405%3A0x7613f81a881c356d!2sFloriho%20chata!5e1!3m2!1ssk!2ssk!4v1796673625525!5m2!1ssk!2ssk"
-                class="w-full h-full"
-                style="border: 0"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
+          <div class="lg:col-span-6">
+            <div class="k-photo-mat k-reveal k-hover-tilt">
+              <div class="k-photo-inner aspect-video">
+                <iframe
+                  title="Lokalita Campu Floriho chata Mníchovský potok"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5280.612375029225!2d21.23329917779534!3d49.339046066759536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473e7fdbacb1d405%3A0x7613f81a881c356d!2sFloriho%20chata!5e1!3m2!1ssk!2ssk!4v1796673625525!5m2!1ssk!2ssk"
+                  class="w-full h-full"
+                  style="border: 0"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="deeptalk" class="py-24 lg:py-32 bg-zinc-950">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div class="relative">
-            <div class="relative rounded-2xl overflow-hidden hover-lift">
-              <img
-                src="./src/static/img/camp/deep_talk.jpg"
-                alt="Spoločné rozhovory s priateľmi hrajúcimi na gitare na campe"
-                class="w-full h-auto object-cover"
-                loading="lazy"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-zinc-950/60 to-transparent"
-              ></div>
+        <div id="deeptalk" class="k-card k-reveal bg-kecy-cobalt text-kecy-paper p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5">
+            <div class="k-photo-mat k-photo-mat--paper k-hover-tilt">
+              <div class="k-photo-inner aspect-[4/3]">
+                <img src="/img/camp26/campfire.jpg" alt="Spoločné rozhovory pri ohni na campe" class="w-full h-full object-cover" loading="lazy" />
+              </div>
             </div>
           </div>
-
-          <div>
-            <h2 class="section-heading mb-6">
-              Nebojíme sa <span class="text-gradient">hĺbky</span>
-            </h2>
-
-            <div class="space-y-4 text-lg text-zinc-300 leading-relaxed">
-              <p>
-                Sme skupina mladých kresťanov z Prešova, ktorým záleží na
-                skutočných vzťahoch a autentických rozhovoroch. Nechceme ostať
-                len pri klasickom povrchnom "Ako sa máš? – Dobre."
-              </p>
-
-              <p>
-                Baví nás baviť sa o živote – o tom, čo je na ňom super, ale aj o
-                ťažkostiach. Hľadáme odpovede na otázky, ktoré nie sú úplne
-                jednoduché. Chceme, aby náš život mal šťavu a zmysel.
-              </p>
-
-              <p class="text-pink-500 font-semibold text-xl">
-                We want life to taste good! 🌟
-              </p>
-
-              <p>
-                Preto sa ako partia stretávame aj počas roka – hráme hry,
-                športujeme, chodíme na výlety a túry, alebo len tak chillujeme
-                pri dobrom jedle.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="py-24 lg:py-32 bg-gradient-to-b from-zinc-950 to-zinc-900">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div>
-            <h2 class="section-heading mb-6">Máš otázky? Napíš nám!</h2>
-
-            <p class="text-xl text-zinc-300 mb-8 leading-relaxed">
-              Určite sme na niečo zabudli alebo ti niečo nie je jasné,
-              <span class="text-pink-500 font-semibold"
-                >kľudne sa ozvi. Radi všetko vysvetlíme.</span
-              >
-              💬
+          <div class="lg:col-span-7 space-y-4">
+            <span class="k-pill bg-kecy-lime text-kecy-ink">We want life to taste good! 🌟</span>
+            <h2 class="t-h2">Nebojíme sa hĺbky</h2>
+            <p class="t-body text-white/95">
+              Sme skupina mladých kresťanov z Prešova, ktorým záleží na skutočných vzťahoch a autentických rozhovoroch. Nechceme ostať len pri klasickom povrchnom „Ako sa máš? – Dobre.“
             </p>
-
-            <div class="space-y-4">
-              <a
-                href="mailto:vanesa.vercimakova@tckompas.sk"
-                class="btn-secondary flex items-center justify-center group"
-              >
-                <i
-                  class="fas fa-envelope mr-3 group-hover:rotate-12 transition-transform"
-                ></i>
-                Napísať email
-              </a>
-
-              <a
-                href="https://www.facebook.com/kecypo"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-secondary flex items-center justify-center group"
-              >
-                <i
-                  class="fab fa-facebook mr-3 group-hover:scale-110 transition-transform"
-                ></i>
-                Napísať na Facebook
-              </a>
-
-              <a
-                href="https://www.instagram.com/kecypo"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-secondary flex items-center justify-center group"
-              >
-                <i
-                  class="fab fa-instagram mr-3 group-hover:scale-110 transition-transform"
-                ></i>
-                Ozvi sa na Instagram
-              </a>
-            </div>
-          </div>
-
-          <div class="relative">
-            <div class="relative rounded-2xl overflow-hidden hover-lift">
-              <img
-                src="./src/static/img/camp/contact.jpg"
-                alt="Kontakt a komunikácia na campe"
-                class="w-full h-auto object-cover"
-                loading="lazy"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-zinc-950/60 to-transparent"
-              ></div>
-            </div>
+            <p class="t-body text-white/90">
+              Baví nás baviť sa o živote – o tom, čo je na ňom super, ale aj o ťažkostiach. Preto sa ako partia stretávame aj počas roka – hráme hry, športujeme, chodíme na túry alebo len tak chillujeme pri dobrom jedle.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section
-      id="social"
-      class="py-24 lg:py-32 bg-gradient-to-b from-zinc-900 to-zinc-950"
-    >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="section-heading mb-6">Zostaňme v kontakte</h2>
-          <p class="text-xl text-zinc-300 max-w-3xl mx-auto">
-            Daj nám follow na sociálnych sieťach a neujde ti žiadna novinka.
-            Pridávame tam aj zákulisie a updaty pred campom.
-            <span class="text-pink-500 font-semibold">Sleduj nás! 📱✨</span>
+    <!-- 10. ZOSTAŇME V KONTAKTE + PARTNERI (#social) -->
+    <section id="social" class="bg-kecy-paper py-16 sm:py-24 border-b-2 border-kecy-ink">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <div class="text-center max-w-3xl mx-auto space-y-4">
+          <span class="k-pill bg-kecy-lime text-kecy-ink">Máš otázky? Napíš nám!</span>
+          <h2 class="t-h2">Zostaňme v kontakte</h2>
+          <p class="t-body text-zinc-700">
+            Daj nám follow na sociálnych sieťach a neujde ti žiadna novinka. Pridávame tam aj zákulisie a updaty pred campom.
           </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <a
             href="https://www.instagram.com/kecypo/"
             target="_blank"
             rel="noopener noreferrer"
-            class="social-card group"
+            class="k-card-sm bg-kecy-pink text-kecy-ink p-6 text-center space-y-2 hover:-translate-y-1 transition-transform"
           >
-            <div
-              class="text-5xl mb-4 group-hover:scale-110 transition-transform"
-            >
-              <i
-                class="fab fa-instagram bg-gradient-to-br from-purple-500 to-pink-500 bg-clip-text text-transparent"
-              ></i>
-            </div>
-            <h3 class="text-xl font-bold mb-2">Instagram</h3>
-            <p class="text-zinc-400">@kecypo</p>
+            <div class="t-h2"><i class="fab fa-instagram"></i></div>
+            <h3 class="t-h3">Instagram</h3>
+            <p class="t-body">@kecypo</p>
           </a>
 
           <a
             href="https://www.facebook.com/kecypo"
             target="_blank"
             rel="noopener noreferrer"
-            class="social-card group"
+            class="k-card-sm bg-kecy-cobalt text-kecy-paper p-6 text-center space-y-2 hover:-translate-y-1 transition-transform"
           >
-            <div
-              class="text-5xl mb-4 group-hover:scale-110 transition-transform"
-            >
-              <i class="fab fa-facebook text-blue-500"></i>
-            </div>
-            <h3 class="text-xl font-bold mb-2">Facebook</h3>
-            <p class="text-zinc-400">fb.com/kecypo</p>
+            <div class="t-h2"><i class="fab fa-facebook"></i></div>
+            <h3 class="t-h3">Facebook</h3>
+            <p class="t-body">fb.com/kecypo</p>
           </a>
 
           <a
             href="https://www.youtube.com/channel/UCI4diMxE8NeNbHvPApXRFlw"
             target="_blank"
             rel="noopener noreferrer"
-            class="social-card group"
+            class="k-card-sm bg-kecy-lime text-kecy-ink p-6 text-center space-y-2 hover:-translate-y-1 transition-transform"
           >
-            <div
-              class="text-5xl mb-4 group-hover:scale-110 transition-transform"
-            >
-              <i class="fab fa-youtube text-red-500"></i>
-            </div>
-            <h3 class="text-xl font-bold mb-2">YouTube</h3>
-            <p class="text-zinc-400">KECY PO</p>
+            <div class="t-h2"><i class="fab fa-youtube"></i></div>
+            <h3 class="t-h3">YouTube</h3>
+            <p class="t-body">KECY PO</p>
           </a>
 
-          <div class="social-card border-pink-500/20">
-            <div class="text-5xl mb-4">👤</div>
-            <h3 class="text-xl font-bold mb-2">Camp Leader</h3>
-            <p class="font-semibold text-pink-500">Vanesa Verčimáková</p>
-            <p class="text-sm text-zinc-400 mb-2">Vedúca campu</p>
+          <div class="k-card-sm bg-kecy-ink text-kecy-paper p-6 text-center space-y-2">
+            <div class="t-meta text-kecy-lime">Vedúca campu</div>
+            <h3 class="t-h3 text-kecy-pink">Vanesa Verčimáková</h3>
             <a
               href="mailto:vanesa.vercimakova@tckompas.sk"
-              class="text-xs text-zinc-500 hover:text-pink-500 transition-colors block"
+              class="block t-meta hover:text-kecy-lime transition-colors break-all"
             >
               vanesa.vercimakova@tckompas.sk
             </a>
             <a
               href="tel:+421915623269"
-              class="text-xs text-zinc-500 hover:text-pink-500 transition-colors block"
+              class="block t-meta hover:text-kecy-lime transition-colors"
             >
               +421 915 623 269
+            </a>
+          </div>
+        </div>
+
+        <!-- Partneri & Poďakovanie (Original proportional monochrome logos on dark) -->
+        <div class="k-card k-reveal bg-kecy-ink text-kecy-paper p-8 sm:p-12 space-y-8 text-center">
+          <div class="space-y-3 max-w-2xl mx-auto">
+            <span class="k-pill bg-kecy-pink text-kecy-ink">Partneri</span>
+            <h2 class="t-h2">Veľká vďaka!</h2>
+            <p class="t-body text-zinc-300">
+              Bez podpory týchto organizácií by sme camp vôbec nedokázali zrealizovať. Ešte raz ďakujeme! 🙏
+            </p>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 items-center justify-items-center pt-2">
+            <a href="http://www.relevant.sk/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center p-4 hover:scale-110 transition-transform duration-300">
+              <img src="/logo/relevant.png" alt="Logo Partner Relevant n.o." class="w-full max-w-[160px] h-auto opacity-70 hover:opacity-100 transition-opacity filter brightness-0 invert" loading="lazy" />
+            </a>
+            <a href="https://www.tckompas.sk/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center p-4 hover:scale-110 transition-transform duration-300">
+              <img src="/logo/tc-kompas.png" alt="Logo Partner TC Kompas" class="w-full max-w-[160px] h-auto opacity-70 hover:opacity-100 transition-opacity filter brightness-0 invert" loading="lazy" />
+            </a>
+            <a href="https://www.josiahventure.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center p-4 hover:scale-110 transition-transform duration-300">
+              <img src="/logo/josiahventure.png" alt="Logo Partner JosiahVenture" class="w-full max-w-[160px] h-auto opacity-70 hover:opacity-100 transition-opacity filter brightness-0 invert" loading="lazy" />
+            </a>
+            <a href="https://www.iuventa.sk/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center p-4 hover:scale-110 transition-transform duration-300">
+              <img src="/logo/iuventa.png" alt="Logo Partner Iuventa" class="w-full max-w-[160px] h-auto opacity-70 hover:opacity-100 transition-opacity filter brightness-0 invert" loading="lazy" />
+            </a>
+            <a href="https://patmos.sk/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center p-4 hover:scale-110 transition-transform duration-300 col-span-2 md:col-span-1">
+              <img src="/logo/ecav.png" alt="Logo Partner ECAV Patmos" class="w-full max-w-[160px] h-auto opacity-70 hover:opacity-100 transition-opacity filter brightness-0 invert" loading="lazy" />
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="py-24 lg:py-32 bg-zinc-950">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="section-heading mb-6">Veľká vďaka!</h2>
-          <p class="text-xl text-zinc-300">
-            Bez podpory týchto organizácií by sme camp vôbec nedokázali
-            zrealizovať. Ešte raz ďakujeme! 🙏
-          </p>
+    <!-- 11. FOOTER (Original concept restyled in the new design) -->
+    <footer class="bg-kecy-ink text-kecy-paper py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="text-center space-y-3 max-w-3xl mx-auto">
+          <span class="k-pill bg-kecy-lime text-kecy-ink">📍 Kto camp organizuje</span>
+          <h3 class="t-h3">
+            Cirkevný zbor Evanjelickej cirkvi augsburského vyznania na Slovensku Prešov
+          </h3>
+          <p class="t-body text-zinc-400">Svätoplukova 11, 080 01 Prešov</p>
+          <div class="flex flex-wrap justify-center gap-4 pt-1 t-meta">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Svätoplukova+11,+Prešov"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-kecy-lime hover:text-kecy-pink transition-colors"
+            >
+              Otvoriť v Google Maps ↗
+            </a>
+            <a
+              href="https://www.patmos.sk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-kecy-lime hover:text-kecy-pink transition-colors"
+            >
+              Patmos (stránka zboru) ↗
+            </a>
+          </div>
         </div>
 
-        <div
-          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 items-center"
-        >
-          <a
-            href="http://www.relevant.sk/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="partner-logo"
-          >
-            <img
-              src="./src/static/logo/relevant.png"
-              alt="Logo Partner Relevant n.o."
-              class="w-full h-auto opacity-60 hover:opacity-100 transition-opacity filter brightness-0 invert"
-              loading="lazy"
-            />
-          </a>
-
-          <a
-            href="https://www.tckompas.sk/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="partner-logo"
-          >
-            <img
-              src="./src/static/logo/tc-kompas.png"
-              alt="Logo Partner TC Kompas"
-              class="w-full h-auto opacity-60 hover:opacity-100 transition-opacity filter brightness-0 invert"
-              loading="lazy"
-            />
-          </a>
-
-          <a
-            href="https://www.josiahventure.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="partner-logo"
-          >
-            <img
-              src="./src/static/logo/josiahventure.png"
-              alt="Logo Partner JosiahVenture"
-              class="w-full h-auto opacity-60 hover:opacity-100 transition-opacity filter brightness-0 invert"
-              loading="lazy"
-            />
-          </a>
-
-          <a
-            href="https://www.iuventa.sk/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="partner-logo"
-          >
-            <img
-              src="./src/static/logo/iuventa.png"
-              alt="Logo Partner Iuventa"
-              class="w-full h-auto opacity-60 hover:opacity-100 transition-opacity filter brightness-0 invert"
-              loading="lazy"
-            />
-          </a>
-
-          <a
-            href="https://patmos.sk/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="partner-logo"
-          >
-            <img
-              src="./src/static/logo/ecav.png"
-              alt="Logo Partner ECAV Patmos"
-              class="w-full h-auto opacity-60 hover:opacity-100 transition-opacity filter brightness-0 invert"
-              loading="lazy"
-            />
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="pb-24 lg:pb-32 bg-zinc-950">
-      <div class="max-w-3xl mx-auto text-center">
-        <div
-          class="inline-block mb-4 px-4 py-2 bg-zinc-900/50 border border-zinc-800 rounded-full"
-        >
-          <span class="text-zinc-400 font-bold text-sm uppercase tracking-wider"
-            >📍 Kto camp organizuje</span
-          >
+        <div class="border-t border-zinc-800 pt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 t-meta text-zinc-400">
+          <a href="#about" class="hover:text-kecy-lime transition-colors">Čo sú KECY?</a>
+          <a href="#aboutmore" class="hover:text-kecy-lime transition-colors">V čom sme iní</a>
+          <a href="#video" class="hover:text-kecy-lime transition-colors">Galéria</a>
+          <a href="#tracks" class="hover:text-kecy-lime transition-colors">Tracky</a>
+          <a href="#info" class="hover:text-kecy-lime transition-colors">Info</a>
+          <a href="#registration" class="hover:text-kecy-lime transition-colors">Registrácia</a>
+          <a href="#program" class="hover:text-kecy-lime transition-colors">Program</a>
+          <a href="#place" class="hover:text-kecy-lime transition-colors">Lokalita</a>
+          <a href="#deeptalk" class="hover:text-kecy-lime transition-colors">Kto sme</a>
         </div>
 
-        <h3 class="text-2xl font-bold text-white mb-4">
-          Cirkevný zbor Evanjelickej cirkvi augsburského vyznania na Slovensku
-          Prešov
-        </h3>
-
-        <div class="flex items-center justify-center gap-2 text-zinc-400 mb-2">
-          <i class="fas fa-map-marker-alt text-pink-500"></i>
-          <p class="text-lg">Svätoplukova 11, 080 01 Prešov</p>
-        </div>
-
-        <div class="mt-6">
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=Svätoplukova+11,+Prešov"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex mr-4 items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors text-sm"
-          >
-            <i class="fas fa-external-link-alt"></i>
-            Otvoriť v Google Maps
-          </a>
-          <a
-            href="https://www.patmos.sk"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors text-sm"
-          >
-            <i class="fas fa-external-link-alt"></i>
-            Patmos (stránka zboru)
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <footer class="py-12 bg-black border-t border-zinc-900">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-12">
-          <a
-            href="#about"
-            class="text-zinc-500 hover:text-pink-500 transition-colors text-sm"
-            >Čo sú KECY?</a
-          >
-          <a
-            href="#aboutmore"
-            class="text-zinc-500 hover:text-pink-500 transition-colors text-sm"
-            >V čom sme iní</a
-          >
-          <a
-            href="#video"
-            class="text-zinc-500 hover:text-pink-500 transition-colors text-sm"
-            >Galéria</a
-          >
-          <a
-            href="#tracks"
-            class="text-zinc-500 hover:text-pink-500 transition-colors text-sm"
-            >Tracky</a
-          >
-          <a
-            href="#info"
-            class="text-zinc-500 hover:text-pink-500 transition-colors text-sm"
-            >Info</a
-          >
-          <a
-            href="#registration"
-            class="text-zinc-500 hover:text-pink-500 transition-colors text-sm"
-            >Registrácia</a
-          >
-          <a
-            href="#program"
-            class="text-zinc-500 hover:text-pink-500 transition-colors text-sm"
-            >Program</a
-          >
-          <a
-            href="#place"
-            class="text-zinc-500 hover:text-pink-500 transition-colors text-sm"
-            >Lokalita</a
-          >
-          <a
-            href="#deeptalk"
-            class="text-zinc-500 hover:text-pink-500 transition-colors text-sm"
-            >Kto sme</a
-          >
-        </div>
-
-        <div class="text-center pt-8 border-t border-zinc-900">
-          <p class="text-zinc-600 text-sm">
-            Za KECY Team PO vyvibekódil Braňko 💜 v Prešove.<br />
-            Všetky práva vyhradené. No cookies tracking. Koláčiky nezbierame 🍩.
-            ©
-            <span x-text="new Date().getFullYear()"></span>.
-          </p>
+        <div class="border-t border-zinc-800 pt-8 text-center t-meta text-zinc-500">
+          Za KECY Team PO vyvibekódil Braňko 💜 v Prešove.<br />
+          Všetky práva vyhradené. No cookies tracking. Koláčiky nezbierame 🍩. ©
+          <span x-text="new Date().getFullYear()"></span>.
         </div>
       </div>
     </footer>
 
+    <!-- Back to Top Button -->
     <div
       x-data="{ show: false }"
       @scroll.window="show = window.scrollY > 300"
       x-show="show"
-      x-transition:enter="transition ease-out duration-300"
+      x-transition:enter="transition ease-out duration-200"
       x-transition:enter-start="opacity-0 scale-90"
       x-transition:enter-end="opacity-100 scale-100"
-      x-transition:leave="transition ease-in duration-200"
+      x-transition:leave="transition ease-in duration-150"
       x-transition:leave-start="opacity-100 scale-100"
       x-transition:leave-end="opacity-0 scale-90"
-      class="fixed bottom-8 right-8 z-40"
+      class="fixed bottom-5 right-5 z-40"
       style="display: none"
     >
-      <button
-        @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
-        class="w-14 h-14 bg-gradient-to-br from-pink-500 to-purple-500 text-white rounded-full shadow-2xl hover:shadow-pink-500/50 hover:scale-110 transition-all duration-300 flex items-center justify-center group"
-        aria-label="Back to top"
+      <a
+        href="#hero"
+        class="k-btn w-12 h-12 bg-kecy-lime text-kecy-ink flex items-center justify-center t-h3"
+        aria-label="Späť na vrch"
       >
-        <i
-          class="fas fa-arrow-up group-hover:-translate-y-1 transition-transform"
-        ></i>
-      </button>
+        ↑
+      </a>
     </div>
+
+    <script>
+      (function () {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 1. Scroll-lit Manifesto words
+        const section = document.getElementById('manifesto');
+        const words = document.querySelectorAll('#manifesto-text .m-word');
+        if (section && words.length) {
+          if (reduced) {
+            words.forEach((w, i) => {
+              w.classList.remove('text-zinc-600');
+              w.classList.add(i < 4 ? 'text-kecy-pink' : 'text-kecy-lime');
+            });
+          } else {
+            const updateManifesto = () => {
+              const rect = section.getBoundingClientRect();
+              const vh = window.innerHeight;
+              const progress = Math.min(1, Math.max(0.22, (vh - rect.top) / (vh * 0.72)));
+              const litCount = Math.ceil(progress * words.length);
+              words.forEach((w, i) => {
+                if (i < litCount) {
+                  w.classList.remove('text-zinc-600');
+                  w.classList.add(i < 4 ? 'text-kecy-pink' : 'text-kecy-lime');
+                } else {
+                  w.classList.remove('text-kecy-lime');
+                  if (i >= 4) w.classList.add('text-zinc-600');
+                }
+              });
+            };
+            window.addEventListener('scroll', updateManifesto, { passive: true });
+            updateManifesto();
+          }
+        }
+
+        // 2. Scroll-triggered card reveal
+        const revealEls = document.querySelectorAll('.k-reveal');
+        if (revealEls.length) {
+          if (reduced || !('IntersectionObserver' in window)) {
+            revealEls.forEach((el) => el.classList.add('is-visible'));
+          } else {
+            const observer = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.12 }
+            );
+            revealEls.forEach((el) => observer.observe(el));
+          }
+        }
+      })();
+    </script>
   </body>
 </html>
