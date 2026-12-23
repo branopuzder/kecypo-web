@@ -7,31 +7,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        'kc-blue': '#2e2c72',
-        'kc-green': '#008e8c',
+        'kecy-ink': '#050505',
+        'kecy-paper': '#FAF8F4',
+        'kecy-lime': '#D9FC3A',
+        'kecy-pink': '#FF3B9A',
+        'kecy-cobalt': '#3B49FF',
+        'kecy-mint': '#52E88B',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-      },
-      animation: {
-        'gradient': 'gradient 8s ease infinite',
-        'blob': 'blob 7s infinite',
-        'float': 'float 3s ease-in-out infinite',
-      },
-      keyframes: {
-        gradient: {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-        },
-        blob: {
-          '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
-          '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-          '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
+        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        sans: ['"Instrument Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
     },
   },
